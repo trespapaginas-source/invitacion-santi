@@ -2,18 +2,19 @@
  * Guarda los registros de la invitación en una hoja de cálculo de Google
  * y le asigna a cada persona un código consecutivo (MC-001, MC-002, …).
  *
- * CÓMO ACTIVARLO EN LA HOJA QUE YA TENÍA EL PROYECTO (una sola vez):
- * 1. Abre esa hoja de cálculo.
+ * CÓMO ACTIVARLO (una sola vez, con la cuenta de Google que lo va a manejar):
+ * 1. Crea una hoja de cálculo nueva.
  * 2. Menú Extensiones → Apps Script.
- * 3. Borra el código que aparezca, pega TODO este archivo y guarda.
- * 4. Botón Implementar → Gestionar implementaciones → ícono del lápiz.
- * 5. En "Versión" elige "Nueva versión" y toca Implementar.
- *    (Así la URL no cambia y la invitación queda conectada.)
- * 6. Para comprobarlo, abre la URL /exec en el navegador: debe decir
+ * 3. Borra lo que aparezca, pega TODO este archivo y guarda.
+ * 4. Botón Implementar → Nueva implementación → engranaje → Aplicación web.
+ *    Ejecutar como: Yo.  Quién tiene acceso: Cualquier usuario.
+ * 5. Autoriza. Si Google avisa que no ha verificado la app, entra en
+ *    "Configuración avanzada" y continúa: es tu propio código.
+ * 6. Copia la URL que termina en /exec y pégala en GAS_URL (index.html).
+ *    Si la abres en el navegador debe decir
  *    "El registro de Metroconcierto está activo".
  *
- * Los registros quedan en una pestaña nueva llamada "Metroconcierto".
- * Lo que ya había en la hoja no se toca.
+ * Los registros quedan en una pestaña llamada "Metroconcierto".
  */
 const NOMBRE_HOJA = 'Metroconcierto';
 const PREFIJO = 'MC-';
