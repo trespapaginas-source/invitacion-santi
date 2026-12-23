@@ -3,13 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Encuentro de fin de año · Metroconcierto</title>
+<title>Encuentro de fin de año | Metroconcierto</title>
 <meta name="description" content="Nuestro encuentro de agradecimiento de fin de año. Domingo 27 de diciembre, 8:00 a.m., Ecoxata.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0b0a24">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="light">
 
-<meta property="og:title" content="Estás invitado · Metroconcierto">
-<meta property="og:description" content="Nuestro encuentro de agradecimiento de fin de año. Domingo 27 de diciembre, 8:00 a.m., Ecoxata.">
+<meta property="og:title" content="Tienes una invitación de Metroconcierto">
+<meta property="og:description" content="Hoy queremos cuidar de ti. Domingo 27 de diciembre, 8:00 a.m., Ecoxata.">
 <meta property="og:image" content="https://invitacion-santi.pages.dev/preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -18,396 +19,277 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://invitacion-santi.pages.dev/preview.png">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/icono.png">
+<link rel="apple-touch-icon" href="assets/icono.png">
+<link rel="preload" href="assets/fonts/bebas.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jost-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+  @font-face{font-family:'Bebas';src:url(assets/fonts/bebas.woff2) format('woff2');font-display:swap;}
+  @font-face{font-family:'Jost';font-weight:400;src:url(assets/fonts/jost-400.woff2) format('woff2');font-display:swap;}
+  @font-face{font-family:'Jost';font-weight:500;src:url(assets/fonts/jost-500.woff2) format('woff2');font-display:swap;}
+  @font-face{font-family:'Jost';font-weight:600;src:url(assets/fonts/jost-600.woff2) format('woff2');font-display:swap;}
+
+  /* ═════ Sistema de diseño ═════
+     Color:      negro, blanco y el oro del logo; verde laguna solo para Ecoxata.
+     Tipografía: Bebas (titulares) y Jost (texto). Escala 12 · 14 · 16 · 20 · 32 · 56.
+     Espaciado:  múltiplos de 4 (4 · 8 · 12 · 16 · 24 · 32). Margen lateral 20.
+     Bordes:     1px. Radios: 8 en controles, 16 en el pase.                        */
   :root{
-    --noche:#0b0a24;
-    --magenta:#ff3d81;
-    --violeta:#7a3cff;
-    --ambar:#ffb84d;
-    --coral:#ff7a59;
-    --mar:#0f7c8c;
-    --tinta:#14303a;
-    --arena:#fff6e6;
-    --serif:'Fraunces',Georgia,serif;
-    --sans:'Outfit',system-ui,sans-serif;
+    --negro:#000; --blanco:#fff; --oro:#d9ab19; --oro-claro:#f0c94a;
+    --laguna:#0e3330; --gris:#55585a; --linea:#dcdcdc; --error:#a61b1b;
+    --display:'Bebas','Oswald',Impact,sans-serif;
+    --texto:'Jost','Century Gothic',system-ui,sans-serif;
+    --margen:20px; --r-control:8px; --r-pase:16px;
   }
   *{box-sizing:border-box;margin:0;padding:0;}
   [hidden]{display:none !important;}
-  html{background:var(--noche);}
-  body{
-    font-family:var(--sans);
-    color:var(--arena);
-    line-height:1.55;
-    min-height:100vh;
-    -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
+  html{background:var(--blanco);-webkit-text-size-adjust:100%;}
+  body{font:400 16px/24px var(--texto);color:var(--negro);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;}
+  body.en-intro{overflow:hidden;background:var(--negro);}
+  img{display:block;max-width:100%;height:auto;}
+  h1,h2,.display{font-family:var(--display);font-weight:400;letter-spacing:.01em;}
+  a{color:inherit;}
+  :focus-visible{outline:2px solid var(--oro);outline-offset:3px;}
+
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;padding:0 20px;
+    font:600 16px/1 var(--texto);text-decoration:none;cursor:pointer;
+    border:1px solid var(--oro);border-radius:var(--r-control);background:var(--oro);color:var(--negro);
+    transition:background-color .15s,transform .1s;
   }
-  body.cerrado-intro{overflow:hidden;}
+  .btn:hover{background:var(--oro-claro);}
+  .btn:active{transform:scale(.98);}
+  .btn:disabled{opacity:.6;cursor:wait;}
+  .btn.linea-blanca{min-height:44px;font-size:14px;font-weight:500;background:transparent;border-color:rgba(255,255,255,.4);color:var(--blanco);padding:0 8px;}
+  .btn.linea-blanca:hover{background:rgba(255,255,255,.1);}
+  .btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;}
 
-  /* ───────── Escena de fondo ───────── */
-  .escena{position:fixed;inset:0;z-index:-1;overflow:hidden;height:100lvh;}
-  .escena > *{position:absolute;pointer-events:none;}
-  .cielo{inset:0;transition:opacity 2.4s ease;}
-  .cielo.noche{background:radial-gradient(120% 80% at 50% 100%,#3a1c63 0%,#17133f 45%,var(--noche) 100%);}
-  .cielo.dia{
-    opacity:0;
-    background:linear-gradient(180deg,#123a6b 0%,#2f6c99 26%,#8a7fa8 46%,#f08a6c 60%,#ffc57d 70%,#ffe3ad 100%);
+  /* ───── Bienvenida ───── */
+  #intro,#fiesta{position:fixed;inset:0;background:var(--negro);color:var(--blanco);overflow:hidden;}
+  #intro{z-index:20;touch-action:manipulation;overflow-y:auto;}
+  .fuegos{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+  #intro .fuegos{position:fixed;}
+  .intro-caja{
+    position:relative;min-height:100%;max-width:430px;margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center;
+    padding:max(24px,env(safe-area-inset-top)) var(--margen) max(20px,env(safe-area-inset-bottom));
+    text-shadow:0 0 12px #000,0 0 4px #000;
   }
-  .estrellas{inset:0 0 35% 0;transition:opacity 1.6s ease;}
-  .estrellas i{
-    position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;
-    animation:titila 2.6s ease-in-out infinite;
+  .intro-logo{width:184px;margin-top:8px;}
+  .intro-centro{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+  .intro-centro h1{font-size:clamp(48px,15.5vw,64px);line-height:.92;max-width:6.4em;text-wrap:balance;}
+  .intro-centro p{margin-top:16px;max-width:19.5em;text-wrap:balance;}
+  .intro-ecoxata{width:216px;margin-top:12px;filter:drop-shadow(0 0 8px #000);}
+  .intro-centro p.intro-firma{font-weight:500;font-size:20px;color:var(--oro-claro);margin-top:24px;}
+  .intro-pista{font-size:12px;line-height:16px;color:#b9b9b9;margin-top:12px;}
+  .sube{opacity:0;animation:sube .7s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:var(--d);}
+  @keyframes sube{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  #intro.ya .sube{animation-delay:0s;}
+
+  .velo{position:fixed;inset:0;z-index:30;background:var(--blanco);clip-path:circle(0 at 50% 92%);pointer-events:none;}
+  .velo.abre{clip-path:circle(150% at 50% 92%);transition:clip-path .6s cubic-bezier(.6,0,.3,1);}
+  .velo.fuera{opacity:0;transition:opacity .4s;}
+
+  /* ───── Invitación ───── */
+  main{max-width:430px;margin:0 auto;padding:0 var(--margen) calc(32px + env(safe-area-inset-bottom));}
+  header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:max(16px,env(safe-area-inset-top)) 0 16px;border-bottom:1px solid var(--linea);}
+  header img{width:108px;}
+  .faltan{text-align:right;font-size:12px;line-height:16px;color:var(--gris);}
+  .faltan b{display:block;font:400 32px/32px var(--display);color:var(--negro);font-variant-numeric:tabular-nums;}
+
+  .mensaje{padding:24px 0;}
+  .mensaje h1{font-size:clamp(52px,16.6vw,68px);line-height:.9;outline:none;text-wrap:balance;}
+  .mensaje h2{font:600 16px/24px var(--texto);margin-top:12px;padding-left:12px;border-left:3px solid var(--oro);text-wrap:balance;}
+  .mensaje p{margin-top:12px;color:#222;text-wrap:pretty;}
+  .mensaje h2 + p{margin-top:16px;}
+  .firma{display:flex;align-items:baseline;gap:8px;margin-top:16px;font-size:14px;color:var(--gris);}
+  .firma strong{font:400 24px/24px var(--display);color:var(--negro);letter-spacing:.02em;}
+
+  /* ───── Pase ───── */
+  .pase{background:var(--laguna);color:var(--blanco);border-radius:var(--r-pase);position:relative;overflow:hidden;scroll-margin-top:12px;}
+  .pase-sup{padding:20px 16px 16px;}
+  .pase-sup > img{width:176px;margin:0 auto;}
+  .datos{display:grid;grid-template-columns:1fr .85fr 1.2fr;margin-top:16px;border-block:1px solid rgba(255,255,255,.2);}
+  .datos div{padding:12px 4px;text-align:center;}
+  .datos div + div{border-left:1px solid rgba(255,255,255,.2);}
+  .datos dt{font-size:12px;line-height:16px;color:#a9c4c0;}
+  .datos dd{font:400 28px/32px var(--display);white-space:nowrap;}
+  .datos dd + dd{font:400 12px/16px var(--texto);color:#dbe7e5;}
+  .acciones{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;}
+
+  .corte{position:relative;height:0;border-top:2px dashed rgba(255,255,255,.3);margin:0 14px;}
+  .corte::before,.corte::after{content:'';position:absolute;top:-11px;width:20px;height:20px;border-radius:50%;background:var(--blanco);}
+  .corte::before{left:-24px;} .corte::after{right:-24px;}
+
+  .talon{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px 16px;min-height:80px;}
+  .talon > div:first-child{min-width:0;}
+  .talon span{display:block;font-size:12px;line-height:16px;color:#a9c4c0;}
+  .talon strong{display:block;font:400 28px/32px var(--display);letter-spacing:.02em;color:var(--oro-claro);overflow-wrap:anywhere;}
+  .talon strong.vacio{color:rgba(255,255,255,.32);}
+  .sello{
+    flex:none;font:400 20px/1 var(--display);letter-spacing:.06em;color:var(--oro-claro);
+    border:2px solid var(--oro-claro);border-radius:4px;padding:8px 8px 6px;transform:rotate(-7deg);
   }
-  @keyframes titila{0%,100%{opacity:.15}50%{opacity:.9}}
+  .pase.ok .sello{animation:sello .45s cubic-bezier(.3,1.6,.5,1) both;}
+  @keyframes sello{from{opacity:0;transform:rotate(-7deg) scale(2.4)}to{opacity:1;transform:rotate(-7deg) scale(1)}}
 
-  .luces{inset:0;transition:opacity 1.4s ease;mix-blend-mode:screen;}
-  .luces i{
-    position:absolute;top:-8vh;width:34vmax;height:118vh;margin-left:-17vmax;
-    transform-origin:50% 0;
-    clip-path:polygon(47% 0,53% 0,100% 100%,0 100%);
-    background:linear-gradient(180deg,var(--c) 0%,transparent 82%);
-    opacity:.34;filter:blur(6px);
-    animation:barrido var(--t) ease-in-out infinite alternate;
+  /* ───── Registro ───── */
+  .registro{padding-top:24px;scroll-margin-top:8px;}
+  .registro h2{font-size:32px;line-height:32px;}
+  .registro > div > p{color:var(--gris);font-size:14px;line-height:20px;margin-top:4px;text-wrap:balance;}
+  form{display:grid;grid-template-columns:1fr 1fr;gap:12px 8px;margin-top:16px;}
+  .campo{min-width:0;}
+  .campo.ancho,form > .btn,form > .nota{grid-column:1/-1;}
+  label{display:block;font-size:14px;line-height:20px;font-weight:500;margin-bottom:4px;}
+  input{
+    width:100%;height:48px;padding:0 12px;font:400 16px/1 var(--texto);color:var(--negro);
+    background:var(--blanco);border:1px solid #bdbdbd;border-radius:var(--r-control);appearance:none;
   }
-  @keyframes barrido{from{transform:rotate(var(--a))}to{transform:rotate(var(--b))}}
-
-  .sol{
-    left:50%;top:63%;width:min(58vw,300px);aspect-ratio:1;border-radius:50%;
-    background:radial-gradient(circle,#fffbe6 0%,#ffe08a 45%,#ff9f5a 100%);
-    box-shadow:0 0 70px 30px rgba(255,190,100,.55),0 0 180px 90px rgba(255,140,90,.35);
-    translate:-50% 45vh;
-    transition:translate 3s cubic-bezier(.2,.7,.2,1);
-  }
-
-  .mar{left:0;right:0;bottom:0;height:31%;transform:translateY(100%);transition:transform 2.2s .2s cubic-bezier(.2,.7,.2,1);}
-  .mar svg{position:absolute;left:0;width:200%;height:100%;animation:ola var(--t) linear infinite;}
-  .mar svg:nth-child(1){top:0;fill:#1f97a5;--t:13s;}
-  .mar svg:nth-child(2){top:18%;fill:#0f7c8c;--t:9s;animation-direction:reverse;}
-  .mar svg:nth-child(3){top:40%;fill:#0a5d70;--t:7s;}
-  @keyframes ola{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-
-  .palma{bottom:-2%;width:min(46vw,300px);fill:#06262d;transform-origin:50% 100%;transition:translate 2s .5s cubic-bezier(.2,.7,.2,1);}
-  .palma.izq{left:-9%;translate:-110% 0;}
-  .palma.der{right:-12%;translate:110% 0;scale:-.8 .8;transform-origin:50% 100%;}
-  .palma .copa{transform-origin:112px 112px;animation:brisa 5s ease-in-out infinite alternate;}
-  @keyframes brisa{from{transform:rotate(-3deg)}to{transform:rotate(4deg)}}
-
-  .publico{left:0;bottom:0;width:100%;height:24vh;fill:#05041a;transition:transform 1.6s ease;}
-  .publico .brazo{stroke:#05041a;stroke-width:7;stroke-linecap:round;transform-box:fill-box;transform-origin:bottom;animation:salta 1.1s ease-in-out infinite alternate;}
-  @keyframes salta{from{transform:translateY(8px)}to{transform:translateY(-4px)}}
-
-  body.dia .cielo.dia{opacity:1;}
-  body.dia .estrellas,body.dia .luces{opacity:0;}
-  body.dia .sol{translate:-50% -38%;}
-  body.dia .mar{transform:none;}
-  body.dia .palma{translate:0 0;}
-  body.dia .publico{transform:translateY(110%);}
-
-  #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50;}
-
-  /* ───────── Marca ───────── */
-  .marca{display:inline-flex;flex-direction:column;align-items:center;line-height:1;text-transform:uppercase;user-select:none;}
-  .marca .barras{display:flex;align-items:flex-end;gap:3px;height:22px;margin-bottom:8px;}
-  .marca .barras i{width:4px;border-radius:3px;background:linear-gradient(var(--ambar),var(--magenta));animation:eq .9s ease-in-out infinite alternate;}
-  @keyframes eq{from{height:5px}to{height:22px}}
-  .marca b{font-weight:800;font-size:clamp(20px,6vw,27px);letter-spacing:.14em;text-shadow:0 2px 14px rgba(0,0,0,.35);}
-  .marca small{font-size:10px;letter-spacing:.46em;margin-top:6px;opacity:.8;padding-left:.46em;}
-
-  /* ───────── Intro ───────── */
-  #intro{
-    position:fixed;inset:0;z-index:20;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
-    text-align:center;padding:28px 26px 14vh;gap:22px;
-    transition:opacity .7s ease,transform .7s ease;
-  }
-  #intro.sale{opacity:0;transform:scale(1.08);pointer-events:none;}
-  .linea{opacity:0;animation:entra .9s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:var(--d);}
-  @keyframes entra{from{opacity:0;transform:translateY(22px);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
-  #intro.ya .linea{animation-delay:0s;}
-  #intro h1{font-family:var(--serif);font-weight:700;font-size:clamp(36px,10.5vw,62px);line-height:1.08;max-width:12ch;text-wrap:balance;}
-  #intro .invita{font-size:clamp(17px,4.8vw,21px);max-width:30ch;color:#e6e0ff;text-wrap:balance;}
-  #intro .invita strong{color:var(--ambar);font-weight:700;}
-  #intro .firma{font-family:var(--serif);font-style:italic;font-size:clamp(20px,5.6vw,26px);}
-
-  .boton{
-    font-family:var(--sans);font-size:17px;font-weight:700;color:#fff;
-    background:linear-gradient(100deg,var(--coral),var(--magenta) 55%,var(--violeta));
-    background-size:160% 100%;
-    border:0;border-radius:99px;padding:17px 34px;cursor:pointer;
-    box-shadow:0 14px 30px -10px rgba(255,61,129,.7);
-    transition:transform .2s ease,background-position .4s ease;
-  }
-  .boton:hover{transform:translateY(-2px);background-position:100% 0;}
-  .boton:active{transform:scale(.97);}
-  .boton:focus-visible,a:focus-visible{outline:3px solid var(--ambar);outline-offset:3px;}
-  .boton:disabled{opacity:.7;cursor:wait;}
-  .pulso{animation:entra .9s var(--d) both,late 2s 4.6s ease-in-out infinite;opacity:1;}
-  @keyframes late{0%,100%{box-shadow:0 0 0 0 rgba(255,61,129,.55)}60%{box-shadow:0 0 0 16px rgba(255,61,129,0)}}
-
-  /* ───────── Invitación ───────── */
-  main{max-width:600px;margin:0 auto;padding:30px 18px 60px;display:grid;gap:26px;}
-  .reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);}
-  .reveal.visible{opacity:1;transform:none;}
-
-  header{text-align:center;}
-  .portada{text-align:center;padding:4vh 0 2vh;text-shadow:0 2px 18px rgba(6,20,45,.55);}
-  .etiqueta{font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#ffe3ad;}
-  .portada h2{font-family:var(--serif);font-weight:700;font-size:clamp(34px,9.6vw,54px);line-height:1.1;margin:14px 0 14px;text-wrap:balance;outline:none;}
-  .portada p.sitio{font-size:18px;font-weight:600;}
-
-  .cuenta{display:flex;justify-content:center;gap:10px;margin-top:24px;text-shadow:none;}
-  .cuenta div{
-    width:74px;padding:12px 0 9px;border-radius:18px;
-    background:rgba(10,30,60,.42);border:1px solid rgba(255,255,255,.22);
-    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-  }
-  .cuenta b{display:block;font-size:30px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;}
-  .cuenta span{font-size:10px;letter-spacing:.14em;text-transform:uppercase;opacity:.85;}
-  .hoy{margin-top:22px;font-size:22px;font-weight:800;}
-
-  .tarjeta{
-    background:rgba(255,250,240,.94);color:var(--tinta);
-    border-radius:28px;padding:32px 24px;
-    box-shadow:0 30px 60px -30px rgba(3,30,45,.65);
-  }
-  .tarjeta h3{font-family:var(--serif);font-weight:700;font-size:clamp(27px,7.4vw,36px);line-height:1.15;text-wrap:balance;}
-  .mensaje{text-align:center;}
-  .mensaje h3{color:#c2255c;}
-  .mensaje p{font-size:18px;margin-top:18px;text-wrap:pretty;}
-  .mensaje p{opacity:0;transform:translateY(14px);transition:opacity .9s ease,transform .9s ease;}
-  .mensaje.visible p{opacity:1;transform:none;}
-  .mensaje.visible p:nth-of-type(1){transition-delay:.4s;}
-  .mensaje.visible p:nth-of-type(2){transition-delay:1.2s;}
-  .mensaje.visible p:nth-of-type(3){transition-delay:2s;}
-  .mensaje p.destacado{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--mar);}
-  .invitan{margin-top:26px;padding-top:20px;border-top:2px dashed #e8d7b8;}
-  .invitan span{display:block;font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#8a6d45;}
-  .invitan strong{display:block;font-family:var(--serif);font-size:28px;font-weight:700;margin-top:4px;}
-
-  .datos{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
-  .dato{
-    background:rgba(255,250,240,.94);color:var(--tinta);border-radius:22px;padding:20px 10px;text-align:center;
-    text-decoration:none;display:block;transition:transform .25s ease;
-  }
-  .dato:hover{transform:translateY(-4px);}
-  .dato .icono{width:34px;height:34px;fill:none;stroke:#c2255c;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
-  .dato span{display:block;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#8a6d45;margin-top:8px;}
-  .dato strong{display:block;font-size:18px;font-weight:700;line-height:1.25;margin-top:4px;}
-  .dato em{display:block;font-style:normal;font-size:14px;color:#45626b;}
-  .dato.lugar{grid-column:1 / -1;}
-  .dato.lugar em.mapa{color:#c2255c;font-weight:700;margin-top:10px;}
-  .calendario{grid-column:1 / -1;justify-self:center;color:#fff;font-weight:600;font-size:15px;background:rgba(6,35,50,.55);padding:11px 20px;border-radius:99px;text-decoration:none;}
-
-  .registro h3{text-align:center;}
-  .registro .sub{text-align:center;color:#45626b;margin-top:8px;font-size:15px;}
-  form{display:grid;gap:16px;margin-top:24px;}
-  .campo label{display:block;font-size:14px;font-weight:700;margin-bottom:6px;}
-  .campo input{
-    width:100%;font-family:var(--sans);font-size:17px;color:var(--tinta);
-    background:#fff;border:2px solid #e8d7b8;border-radius:14px;padding:14px 15px;
-    transition:border-color .2s ease,box-shadow .2s ease;
-  }
-  .campo input:focus{outline:none;border-color:var(--magenta);box-shadow:0 0 0 4px rgba(255,61,129,.16);}
-  .campo input[aria-invalid="true"]{border-color:#c92a2a;}
-  .campo.lleno input:not(:focus):not([aria-invalid="true"]){border-color:var(--mar);}
-  .error{color:#b02525;font-size:13px;font-weight:600;margin-top:5px;}
-  .aviso{background:#fff0d6;border-radius:12px;padding:12px 14px;font-size:14px;font-weight:600;text-align:center;}
+  input:focus{outline:none;border-color:var(--negro);box-shadow:0 0 0 3px rgba(217,171,25,.45);}
+  input[aria-invalid="true"]{border-color:var(--error);}
+  input::placeholder{color:#8d9092;}
+  .error{color:var(--error);font-size:12px;line-height:16px;margin-top:4px;}
+  .nota{font-size:12px;line-height:16px;color:var(--gris);text-align:center;}
+  .nota.alerta{font-size:14px;line-height:20px;color:var(--error);}
   .trampa{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;}
-  form .boton{margin-top:4px;}
+  .listo{display:grid;gap:12px;}
+  .listo h2 + p{margin-top:-8px;}
+  .vista-pase{width:100%;border:1px solid var(--linea);border-radius:var(--r-control);-webkit-touch-callout:default;}
+  .enlace{background:none;border:0;min-height:44px;font:500 14px var(--texto);color:var(--gris);text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
 
-  .gracias{text-align:center;outline:none;}
-  .gracias > p{margin-top:10px;color:#45626b;}
-  .pase{
-    margin:24px auto 0;max-width:340px;color:#fff;text-align:left;border-radius:22px;overflow:hidden;
-    background:linear-gradient(140deg,#17133f,#4a1f73 55%,#c2255c);
-    box-shadow:0 22px 40px -18px rgba(60,20,90,.75);
-    transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
-    transition:transform .15s ease-out;
-    animation:entra .9s ease both;
+  .barra{
+    position:fixed;left:0;right:0;bottom:0;z-index:10;padding:12px var(--margen) max(12px,env(safe-area-inset-bottom));
+    background:rgba(255,255,255,.96);border-top:1px solid var(--linea);transition:transform .25s;
   }
-  .pase .cab{display:flex;justify-content:space-between;gap:10px;padding:16px 20px 0;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;}
-  .pase .nombre{font-family:var(--serif);font-size:30px;font-weight:700;line-height:1.15;padding:22px 20px 20px;overflow-wrap:anywhere;}
-  .pase .corte{position:relative;border-top:2px dashed rgba(255,255,255,.4);}
-  .pase .corte::before,.pase .corte::after{content:'';position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:#fffaf0;}
-  .pase .corte::before{left:-11px;} .pase .corte::after{right:-11px;}
-  .pase .pie{display:flex;justify-content:space-between;gap:8px;padding:18px 20px;}
-  .pase .pie span{display:block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;opacity:.75;}
-  .pase .pie b{font-size:16px;}
-  .otro{margin-top:20px;background:none;border:0;font-family:var(--sans);font-size:14px;font-weight:700;color:var(--mar);text-decoration:underline;cursor:pointer;}
+  .barra .btn{max-width:390px;margin:0 auto;}
+  .barra.oculta{transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility 0s .25s;}
 
-  footer{text-align:center;padding:14px 0 24vh;text-shadow:0 2px 12px rgba(0,30,40,.8);}
-  footer p{font-family:var(--serif);font-style:italic;font-size:22px;}
+  /* ───── Celebración ───── */
+  #fiesta{z-index:40;display:grid;place-items:center;text-align:center;padding:var(--margen);animation:aparece .3s both;}
+  #fiesta.sale{opacity:0;transition:opacity .5s;pointer-events:none;}
+  @keyframes aparece{from{opacity:0}to{opacity:1}}
+  #fiesta > div{position:relative;text-shadow:0 0 16px #000,0 0 6px #000;}
+  #fiesta h2{font-size:56px;line-height:.95;}
+  #fiesta p{margin-top:12px;color:var(--oro-claro);font-weight:500;}
 
-  @media (min-width:700px){ .palma{width:300px;} .palma.izq{left:2%;} .palma.der{right:0;} }
-
+  @media (max-height:640px){
+    .intro-logo{width:112px;margin-top:0;}
+    .intro-centro h1{font-size:44px;}
+    .intro-centro p{margin-top:8px;}
+    .intro-ecoxata{width:152px;}
+    .intro-pista{display:none;}
+  }
   @media (prefers-reduced-motion:reduce){
-    *,*::before,*::after{animation-duration:.01ms !important;animation-delay:0ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;transition-delay:0ms !important;}
+    *,*::before,*::after{animation-duration:.01ms !important;animation-delay:0ms !important;transition-duration:.01ms !important;transition-delay:0ms !important;}
   }
 </style>
 </head>
-<body class="cerrado-intro">
-
-<div class="escena" aria-hidden="true">
-  <div class="cielo noche"></div>
-  <div class="cielo dia"></div>
-  <div class="estrellas" id="estrellas"></div>
-  <div class="luces">
-    <i style="left:8%;--c:#ff3d81;--a:-30deg;--b:6deg;--t:4.5s"></i>
-    <i style="left:34%;--c:#7a3cff;--a:18deg;--b:-20deg;--t:5.8s"></i>
-    <i style="left:66%;--c:#21d4fd;--a:-16deg;--b:22deg;--t:5.1s"></i>
-    <i style="left:92%;--c:#ffb84d;--a:30deg;--b:-6deg;--t:4.1s"></i>
-  </div>
-  <div class="sol"></div>
-  <div class="mar">
-    <svg viewBox="0 0 2880 200" preserveAspectRatio="none"><path d="M0 24Q90 6 180 24T360 24T540 24T720 24T900 24T1080 24T1260 24T1440 24T1620 24T1800 24T1980 24T2160 24T2340 24T2520 24T2700 24T2880 24V200H0Z"/></svg>
-    <svg viewBox="0 0 2880 200" preserveAspectRatio="none"><path d="M0 24Q120 2 240 24T480 24T720 24T960 24T1200 24T1440 24T1680 24T1920 24T2160 24T2400 24T2640 24T2880 24V200H0Z"/></svg>
-    <svg viewBox="0 0 2880 200" preserveAspectRatio="none"><path d="M0 22Q180 0 360 22T720 22T1080 22T1440 22T1800 22T2160 22T2520 22T2880 22V200H0Z"/></svg>
-  </div>
-
-  <svg class="palma izq" viewBox="0 0 220 420">
-    <path d="M62 420C76 320 82 220 106 112l13 3C103 220 98 322 94 420Z"/>
-    <g class="copa">
-      <path d="M112 112C88 62 42 48 4 82c40-14 74 0 104 36Z"/>
-      <path d="M112 112C80 96 36 106 16 152c30-30 62-36 96-32Z"/>
-      <path d="M112 112C110 62 76 26 32 24c38 14 58 46 72 92Z"/>
-      <path d="M112 112c2-48 32-92 80-90-38 14-60 46-70 94Z"/>
-      <path d="M112 112c30-48 72-56 106-28-38-12-68 2-98 34Z"/>
-      <path d="M112 112c36-12 76 4 94 50-28-30-58-40-94-38Z"/>
-      <circle cx="105" cy="122" r="9"/><circle cx="121" cy="124" r="9"/>
-    </g>
-  </svg>
-  <svg class="palma der" viewBox="0 0 220 420">
-    <path d="M62 420C76 320 82 220 106 112l13 3C103 220 98 322 94 420Z"/>
-    <g class="copa">
-      <path d="M112 112C88 62 42 48 4 82c40-14 74 0 104 36Z"/>
-      <path d="M112 112C80 96 36 106 16 152c30-30 62-36 96-32Z"/>
-      <path d="M112 112C110 62 76 26 32 24c38 14 58 46 72 92Z"/>
-      <path d="M112 112c2-48 32-92 80-90-38 14-60 46-70 94Z"/>
-      <path d="M112 112c30-48 72-56 106-28-38-12-68 2-98 34Z"/>
-      <path d="M112 112c36-12 76 4 94 50-28-30-58-40-94-38Z"/>
-      <circle cx="105" cy="122" r="9"/><circle cx="121" cy="124" r="9"/>
-    </g>
-  </svg>
-
-  <svg class="publico" id="publico" viewBox="0 0 600 150" preserveAspectRatio="xMidYMax slice"></svg>
-</div>
-
-<canvas id="fx" aria-hidden="true"></canvas>
+<body class="en-intro">
 
 <!-- 1. Bienvenida -->
 <section id="intro" aria-label="Bienvenida">
-  <!-- LOGO: cuando llegue el logo oficial, reemplazar este bloque "marca" por la imagen -->
-  <div class="marca linea" style="--d:.2s">
-    <div class="barras"></div>
-    <b>Metroconcierto</b>
-    <small>Entertainment</small>
-  </div>
-  <h1 class="linea" style="--d:.9s">Bienvenido a nuestra invitación</h1>
-  <p class="invita linea" style="--d:2s">Estás cordialmente invitado a pasar con nosotros una gran experiencia en <strong>Ecoxata</strong>.</p>
-  <p class="firma linea" style="--d:3.1s">De parte de Carlos y Jessica</p>
-  <button type="button" class="boton linea pulso" style="--d:3.8s" id="abrir">Abrir mi invitación ✨</button>
-</section>
-
-<!-- 2. Invitación y registro -->
-<main id="invitacion" hidden>
-  <header class="reveal">
-    <div class="marca">
-      <div class="barras"></div>
-      <b>Metroconcierto</b>
-      <small>Entertainment</small>
+  <canvas class="fuegos" id="cielo" aria-hidden="true"></canvas>
+  <div class="intro-caja">
+    <img class="intro-logo sube" style="--d:.1s" src="assets/logo-metroconcierto-blanco.svg" alt="Metroconcierto Entertainment" width="730" height="489">
+    <div class="intro-centro">
+      <h1 class="sube" style="--d:.5s">Bienvenido a nuestra invitación</h1>
+      <p class="sube" style="--d:1.2s">Estás cordialmente invitado a pasar con nosotros una gran experiencia en</p>
+      <img class="intro-ecoxata sube" style="--d:1.6s" src="assets/logo-ecoxata.png" alt="Ecoxata" width="363" height="76">
+      <p class="intro-firma sube" style="--d:2.1s">De parte de Carlos y Jessica</p>
     </div>
+    <button type="button" class="btn sube" style="--d:2.5s" id="abrir">Abrir mi invitación</button>
+    <span class="intro-pista sube" style="--d:2.9s">Toca el cielo para lanzar fuegos artificiales</span>
+  </div>
+</section>
+<div class="velo" id="velo" aria-hidden="true"></div>
+
+<!-- 2. Invitación -->
+<main id="invitacion" hidden>
+  <header>
+    <img src="assets/logo-metroconcierto.svg" alt="Metroconcierto Entertainment" width="730" height="489">
+    <p class="faltan" id="faltan"><span id="faltan-pre">Faltan</span><b id="faltan-num"></b></p>
   </header>
 
-  <section class="portada reveal">
-    <p class="etiqueta">Fin de año 2026</p>
-    <h2 id="titulo" tabindex="-1">Nuestro encuentro de agradecimiento de fin de año</h2>
-    <p class="sitio">Ecoxata · Atlántico</p>
-    <div class="cuenta" id="cuenta" aria-label="Cuenta regresiva para el evento">
-      <div><b id="c-d">0</b><span>Días</span></div>
-      <div><b id="c-h">00</b><span>Horas</span></div>
-      <div><b id="c-m">00</b><span>Min</span></div>
-      <div><b id="c-s">00</b><span>Seg</span></div>
-    </div>
-    <p class="hoy" id="hoy" hidden></p>
-  </section>
-
-  <section class="tarjeta mensaje reveal">
-    <h3>Hoy queremos cuidar de ti</h3>
-    <p>Durante todo el año has trabajado para que miles de personas vivan momentos inolvidables.</p>
-    <p class="destacado">Hoy queremos que seas tú quien disfrute de uno.</p>
+  <section class="mensaje">
+    <h1 id="titulo" tabindex="-1">Hoy queremos cuidar de ti</h1>
+    <h2>Nuestro encuentro de agradecimiento de fin de año</h2>
+    <p>Durante todo el año has trabajado para que miles de personas vivan momentos inolvidables. <strong>Hoy queremos que seas tú quien disfrute de uno.</strong></p>
     <p>Gracias por tu entrega, por tu esfuerzo, por todo aquello que haces, incluso cuando nadie lo ve.</p>
-    <div class="invitan"><span>Invitan</span><strong>Carlos y Jessica</strong></div>
+    <p class="firma">Invitan <strong>Carlos y Jessica</strong></p>
   </section>
 
-  <section class="datos reveal" aria-label="Fecha, hora y lugar">
-    <div class="dato">
-      <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
-      <span>Fecha</span><strong>27 de diciembre</strong><em>Domingo</em>
+  <section class="pase" id="pase" aria-label="Tu pase de invitado">
+    <div class="pase-sup">
+      <img src="assets/logo-ecoxata.png" alt="Ecoxata" width="363" height="76">
+      <dl class="datos">
+        <div><dt>Domingo</dt><dd>27 DIC</dd><dd>2026</dd></div>
+        <div><dt>Inicio</dt><dd>8:00</dd><dd>a.m.</dd></div>
+        <div><dt>Atlántico</dt><dd>Ecoxata</dd><dd>Santa Verónica</dd></div>
+      </dl>
+      <div class="acciones">
+        <a class="btn linea-blanca" href="https://www.google.com/maps/search/?api=1&query=Ecoxata+Santa+Ver%C3%B3nica+Atl%C3%A1ntico" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.500"/></svg>Cómo llegar</a>
+        <a class="btn linea-blanca" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Encuentro%20Metroconcierto%20en%20Ecoxata%2C%208%3A00%20a.m.&dates=20261227%2F20261228&location=Ecoxata%2C%20Santa%20Ver%C3%B3nica%2C%20Atl%C3%A1ntico&details=Inicio%208%3A00%20a.m.%20Invitan%20Carlos%20y%20Jessica.">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Agendar fecha</a>
+      </div>
     </div>
-    <div class="dato">
-      <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
-      <span>Hora de inicio</span><strong>8:00 a.m.</strong><em>De la mañana</em>
+    <div class="corte" aria-hidden="true"></div>
+    <div class="talon">
+      <div><span>Pase de invitado</span><strong class="vacio" id="pase-nombre">Tu nombre aquí</strong></div>
+      <b class="sello" id="sello" hidden>Confirmado</b>
     </div>
-    <a class="dato lugar" href="https://www.google.com/maps/search/?api=1&query=Ecoxata+Santa+Ver%C3%B3nica+Atl%C3%A1ntico" target="_blank" rel="noopener">
-      <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-      <span>Lugar</span><strong>Ecoxata</strong><em>Santa Verónica, Atlántico</em><em class="mapa">Cómo llegar →</em>
-    </a>
-    <a class="calendario" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Encuentro%20Metroconcierto%20en%20Ecoxata%20%E2%80%93%208%3A00%20a.m.&dates=20261227%2F20261228&location=Ecoxata%2C%20Santa%20Ver%C3%B3nica%2C%20Atl%C3%A1ntico&details=Inicio%208%3A00%20a.m.%20Invitan%20Carlos%20y%20Jessica.">📅 Guardar en mi calendario</a>
   </section>
 
-  <section class="tarjeta registro reveal" id="registro">
+  <section class="registro" id="registro">
     <div id="abierto">
-      <h3>Registra tu asistencia</h3>
-      <p class="sub">Solo tres datos y tu lugar queda reservado.</p>
+      <h2>Confirma tu asistencia</h2>
+      <p>Tu nombre aparecerá en el pase. Toma menos de un minuto.</p>
       <form id="form" novalidate>
         <input class="trampa" type="text" name="no_llenar" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="campo">
           <label for="nombre">Nombre</label>
-          <input id="nombre" name="nombre" type="text" autocomplete="given-name" autocapitalize="words" maxlength="60" required>
+          <input id="nombre" name="nombre" type="text" autocomplete="given-name" autocapitalize="words" enterkeyhint="next" maxlength="60">
           <p class="error" id="e-nombre" hidden>Escribe tu nombre.</p>
         </div>
         <div class="campo">
           <label for="apellido">Apellido</label>
-          <input id="apellido" name="apellido" type="text" autocomplete="family-name" autocapitalize="words" maxlength="60" required>
+          <input id="apellido" name="apellido" type="text" autocomplete="family-name" autocapitalize="words" enterkeyhint="next" maxlength="60">
           <p class="error" id="e-apellido" hidden>Escribe tu apellido.</p>
         </div>
-        <div class="campo">
+        <div class="campo ancho">
           <label for="celular">Número de celular</label>
-          <input id="celular" name="celular" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="300 123 4567" maxlength="17" required>
-          <p class="error" id="e-celular" hidden>Escribe un celular de 10 dígitos que empiece por 3.</p>
+          <input id="celular" name="celular" type="tel" inputmode="numeric" autocomplete="tel-national" enterkeyhint="send" placeholder="300 123 4567" maxlength="17">
+          <p class="error" id="e-celular" hidden>Escribe los 10 dígitos de tu celular, empezando por 3.</p>
         </div>
-        <p class="aviso" id="aviso" role="alert" hidden></p>
-        <button type="submit" class="boton" id="enviar">Confirmar mi asistencia</button>
+        <p class="nota alerta" id="aviso" role="alert" hidden></p>
+        <button type="submit" class="btn" id="enviar">Confirmar asistencia</button>
+        <p class="nota" id="modo-prueba" hidden>Modo de prueba: no se guarda ningún dato.</p>
       </form>
     </div>
 
-    <div class="gracias" id="gracias" tabindex="-1" hidden>
-      <h3>¡Listo, <span id="g-nombre"></span>! 🎉</h3>
-      <p>Te esperamos en Ecoxata. Toma una captura de tu pase.</p>
-      <div class="pase" id="pase">
-        <div class="cab"><span>Metroconcierto</span><span>Pase de invitado</span></div>
-        <p class="nombre" id="p-nombre"></p>
-        <div class="corte"></div>
-        <div class="pie">
-          <div><span>Fecha</span><b>27 dic</b></div>
-          <div><span>Hora</span><b>8:00 a.m.</b></div>
-          <div><span>Lugar</span><b>Ecoxata</b></div>
-        </div>
-      </div>
-      <button type="button" class="otro" id="otro">Registrar a otra persona</button>
+    <div class="listo" id="listo" hidden>
+      <h2>Asistencia confirmada</h2>
+      <p>Nos vemos el domingo 27 a las 8:00 a.m. Guarda tu pase.</p>
+      <button type="button" class="btn" id="guardar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Guardar mi pase</button>
+      <p class="nota" id="ayuda-pase" hidden>Si no se descargó, mantén presionada la imagen para guardarla.</p>
+      <img class="vista-pase" id="vista-pase" alt="Tu pase de invitado" hidden>
+      <button type="button" class="enlace" id="otro">Registrar a otra persona</button>
     </div>
 
-    <div class="gracias" id="concluido" hidden>
-      <h3>Este encuentro ya se realizó</h3>
+    <div class="listo" id="concluido" hidden>
+      <h2>Este encuentro ya se realizó</h2>
       <p>Gracias por hacer parte de este año.</p>
     </div>
   </section>
-
-  <footer class="reveal"><p>Con gratitud, Carlos y Jessica</p></footer>
 </main>
+
+<div class="barra oculta" id="barra"><button type="button" class="btn" id="ir">Confirmar asistencia</button></div>
+
+<!-- 3. Celebración al confirmar -->
+<div id="fiesta" role="status" hidden>
+  <canvas class="fuegos" id="cielo-fiesta" aria-hidden="true"></canvas>
+  <div><h2 id="fiesta-nombre"></h2><p>Tu lugar en Ecoxata está reservado</p></div>
+</div>
 
 <script>
   /* ══════════════════════════════════════════════════════════════
@@ -422,108 +304,169 @@
   // Agregando ?demo al final del link se puede probar sin guardar nada.
   const DEMO = new URLSearchParams(location.search).has('demo');
   const CLAVE = 'registro-metroconcierto-2026';
-  const calmado = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const calmado = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = id => document.getElementById(id);
 
-  /* ── Fondo: estrellas, público y barras de sonido ── */
-  $('estrellas').innerHTML = Array.from({length:70}, () =>
-    `<i style="left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*3}s"></i>`).join('');
+  /* ───── Motor de fuegos artificiales ───── */
+  function crearFuegos(lienzo){
+    const ctx = lienzo.getContext('2d');
+    const TONOS = [[255,200,70],[255,226,150],[255,255,255],[255,150,40],[217,171,25]];
+    let W = 0, H = 0, cohetes = [], chispas = [], destellos = [], cuadro = null, previo = 0, reloj = null;
+    const azar = (a, b) => a + Math.random()*(b - a);
 
-  let gente = '';
-  for (let x = 0; x <= 620; x += 26){
-    const y = 92 + Math.random()*26;
-    if (Math.random() < .55){
-      const lado = Math.random() < .5 ? -1 : 1;
-      gente += `<line class="brazo" style="animation-delay:${Math.random().toFixed(2)}s" x1="${x+lado*9}" y1="${y+18}" x2="${x+lado*(16+Math.random()*8)}" y2="${y-24-Math.random()*16}"/>`;
+    function medir(){
+      const d = Math.min(devicePixelRatio || 1, 2);
+      W = lienzo.clientWidth; H = lienzo.clientHeight;
+      lienzo.width = W*d; lienzo.height = H*d; ctx.setTransform(d,0,0,d,0,0);
     }
-    gente += `<circle cx="${x}" cy="${y}" r="12"/><rect x="${x-18}" y="${y+9}" width="36" height="80" rx="17"/>`;
-  }
-  $('publico').innerHTML = gente;
 
-  document.querySelectorAll('.barras').forEach(b => {
-    b.innerHTML = Array.from({length:9}, (_, i) => `<i style="height:${6+(i*7)%16}px;animation-delay:-${(i*0.23).toFixed(2)}s"></i>`).join('');
+    function lanzar(x = azar(W*.12, W*.88), y = azar(H*.1, H*.42)){
+      if (calmado) return;
+      if (!W) medir();
+      const g = .17;
+      cohetes.push({x:x + azar(-30,30), y:H + 4, destino:y, vx:0, vy:-Math.sqrt(2*g*(H - y)), g, meta:x});
+      cohetes[cohetes.length-1].vx = (x - cohetes[cohetes.length-1].x) / (-cohetes[cohetes.length-1].vy/g);
+      encender();
+    }
+
+    function explotar(x, y){
+      const tipo = Math.random() < .3 ? 'sauce' : (Math.random() < .4 ? 'brillo' : 'peonia');
+      const tono = tipo === 'sauce' ? TONOS[0] : TONOS[Math.floor(Math.random()*TONOS.length)];
+      const radio = Math.min(W, 430) / 390;
+      const n = tipo === 'sauce' ? 90 : 130;
+      for (let i = 0; i < n; i++){
+        // Dirección repartida sobre una esfera: el borde queda más denso, como un fuego real.
+        const giro = Math.random()*Math.PI*2, z = Math.random()*2 - 1, plano = Math.sqrt(1 - z*z);
+        const v = (tipo === 'sauce' ? azar(3.2,4.2) : azar(5.4,6.4)) * radio * (i % 5 === 0 ? azar(.35,.7) : 1);
+        chispas.push({
+          x, y, vx:Math.cos(giro)*plano*v, vy:Math.sin(giro)*plano*v, tono, tipo,
+          vida:0, max: tipo === 'sauce' ? azar(100,150) : azar(55,85),
+          roce: tipo === 'sauce' ? .965 : .95, g: tipo === 'sauce' ? .045 : .038, ancho:azar(1.1,2.2)
+        });
+      }
+      destellos.push({x, y, tono, a:1, r:110*radio});
+    }
+
+    function pintar(t){
+      const dt = Math.min(3, (t - previo) / 16.67 || 1); previo = t;
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.fillStyle = `rgba(0,0,0,${1 - Math.pow(.76, dt)})`;
+      ctx.fillRect(0,0,W,H);
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.lineCap = 'round';
+
+      destellos = destellos.filter(d => d.a > .03);
+      for (const d of destellos){
+        const luz = ctx.createRadialGradient(d.x,d.y,0,d.x,d.y,d.r);
+        luz.addColorStop(0, `rgba(${d.tono},${.28*d.a})`); luz.addColorStop(1, `rgba(${d.tono},0)`);
+        ctx.fillStyle = luz; ctx.fillRect(d.x-d.r, d.y-d.r, d.r*2, d.r*2);
+        d.a *= Math.pow(.86, dt);
+      }
+
+      cohetes = cohetes.filter(c => {
+        const px = c.x, py = c.y;
+        c.x += c.vx*dt; c.y += c.vy*dt; c.vy += c.g*dt;
+        ctx.strokeStyle = 'rgba(255,214,140,.9)'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(px,py); ctx.lineTo(c.x,c.y); ctx.stroke();
+        if (Math.random() < .5) chispas.push({x:c.x, y:c.y, vx:azar(-.5,.5), vy:azar(0,1), tono:TONOS[3], tipo:'estela', vida:0, max:azar(12,26), roce:.96, g:.03, ancho:1});
+        if (c.vy >= -1.2 || c.y <= c.destino){ explotar(c.x, c.y); return false; }
+        return true;
+      });
+
+      chispas = chispas.filter(p => {
+        p.vida += dt;
+        if (p.vida >= p.max) return false;
+        const px = p.x, py = p.y, roce = Math.pow(p.roce, dt);
+        p.vx *= roce; p.vy = p.vy*roce + p.g*dt; p.x += p.vx*dt; p.y += p.vy*dt;
+        const resto = 1 - p.vida/p.max;
+        if (p.tipo === 'brillo' && resto < .45 && Math.random() < .55) return true;
+        const nucleo = p.vida < 8 && p.tipo !== 'estela';
+        ctx.strokeStyle = `rgba(${nucleo ? '255,250,230' : p.tono},${Math.min(1, resto*1.6)})`;
+        ctx.lineWidth = p.ancho * (.5 + resto*.6);
+        ctx.beginPath(); ctx.moveTo(px,py); ctx.lineTo(p.x,p.y); ctx.stroke();
+        if (p.tipo === 'brillo' && resto < .35 && Math.random() < .04){
+          ctx.fillStyle = '#fff'; ctx.fillRect(p.x + azar(-3,3), p.y + azar(-3,3), 2, 2);
+        }
+        return true;
+      });
+
+      if (cohetes.length || chispas.length || destellos.length) cuadro = requestAnimationFrame(pintar);
+      else { cuadro = null; ctx.clearRect(0,0,W,H); }
+    }
+    function encender(){ if (!cuadro){ previo = performance.now(); cuadro = requestAnimationFrame(pintar); } }
+
+    function espectaculo(cada){
+      parar();
+      const sigue = () => { lanzar(); reloj = setTimeout(sigue, cada*azar(.6,1.4)); };
+      reloj = setTimeout(sigue, 250);
+    }
+    function parar(){ clearTimeout(reloj); }
+    function apagar(){ parar(); cancelAnimationFrame(cuadro); cuadro = null; cohetes = []; chispas = []; destellos = []; ctx.clearRect(0,0,W,H); }
+
+    addEventListener('resize', () => { if (lienzo.clientWidth) medir(); });
+    return {medir, lanzar, espectaculo, apagar};
+  }
+
+  const cielo = crearFuegos($('cielo'));
+  const cieloFiesta = crearFuegos($('cielo-fiesta'));
+  cielo.medir();
+  cielo.espectaculo(900);
+
+  /* ───── Bienvenida → invitación ───── */
+  const intro = $('intro'), invitacion = $('invitacion'), velo = $('velo');
+  intro.addEventListener('pointerdown', e => {
+    if (e.target.closest('#abrir')) return;
+    intro.classList.add('ya');
+    cielo.lanzar(e.clientX, Math.min(e.clientY, innerHeight*.7));
   });
 
-  /* ── Confeti y destellos ── */
-  const lienzo = $('fx'), ctx = lienzo.getContext('2d');
-  let piezas = [], animando = false;
-  function medir(){ lienzo.width = innerWidth; lienzo.height = innerHeight; }
-  medir(); addEventListener('resize', medir);
-
-  function estallar(x, y, cantidad, fuerza){
-    if (calmado) return;
-    const colores = ['#ff3d81','#ffb84d','#7a3cff','#21d4fd','#fff6e6','#ff7a59'];
-    for (let i = 0; i < cantidad; i++){
-      const a = Math.random()*Math.PI*2, v = 2 + Math.random()*fuerza;
-      piezas.push({x, y, vx:Math.cos(a)*v, vy:Math.sin(a)*v - fuerza*.3, w:4+Math.random()*7, h:3+Math.random()*9,
-        r:Math.random()*6, vr:(Math.random()-.5)*.3, c:colores[i%colores.length], vida:70+Math.random()*90});
-    }
-    if (!animando){ animando = true; requestAnimationFrame(pintar); }
+  function mostrarInvitacion(){
+    cielo.apagar();
+    intro.hidden = true;
+    invitacion.hidden = false;
+    document.body.classList.remove('en-intro');
+    document.querySelector('meta[name=theme-color]').content = '#ffffff';
+    scrollTo(0,0);
+    $('titulo').focus({preventScroll:true});
+    vigilarBarra();
   }
-  function pintar(){
-    ctx.clearRect(0, 0, lienzo.width, lienzo.height);
-    piezas = piezas.filter(p => --p.vida > 0 && p.y < lienzo.height + 20);
-    for (const p of piezas){
-      p.vx *= .985; p.vy = p.vy*.985 + .2; p.x += p.vx; p.y += p.vy; p.r += p.vr;
-      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r);
-      ctx.globalAlpha = Math.min(1, p.vida/30); ctx.fillStyle = p.c;
-      ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h); ctx.restore();
-    }
-    animando = piezas.length > 0;
-    if (animando) requestAnimationFrame(pintar);
-  }
-  // Tocar el fondo lanza un destello.
-  addEventListener('click', e => {
-    if (!e.target.closest('a,button,input,label,.tarjeta,.dato,#intro')) estallar(e.clientX, e.clientY, 22, 6);
-  });
-
-  /* ── Bienvenida → amanecer → invitación ── */
-  const intro = $('intro'), invitacion = $('invitacion');
-  intro.addEventListener('click', e => { if (!e.target.closest('#abrir')) intro.classList.add('ya'); });
 
   $('abrir').addEventListener('click', e => {
-    const r = e.currentTarget.getBoundingClientRect();
-    estallar(r.left + r.width/2, r.top, 140, 11);
     e.currentTarget.disabled = true;
-    intro.classList.add('sale');
-    document.body.classList.add('dia');
-    setTimeout(() => {
-      intro.hidden = true;
-      invitacion.hidden = false;
-      document.body.classList.remove('cerrado-intro');
-      scrollTo(0, 0);
-      $('titulo').focus({preventScroll:true});
-      observar();
-    }, calmado ? 0 : 1300);
+    if (calmado){ mostrarInvitacion(); return; }
+    [[.5,.22],[.22,.34],[.78,.3]].forEach(([x,y], i) => setTimeout(() => cielo.lanzar(innerWidth*x, innerHeight*y), i*120));
+    setTimeout(() => velo.classList.add('abre'), 1400);
+    setTimeout(() => { mostrarInvitacion(); velo.classList.add('fuera'); }, 2050);
+    setTimeout(() => velo.hidden = true, 2500);
   });
 
-  function observar(){
-    const items = document.querySelectorAll('.reveal');
-    if (!('IntersectionObserver' in window)){ items.forEach(el => el.classList.add('visible')); return; }
-    const ojo = new IntersectionObserver(entradas => entradas.forEach(en => {
-      if (en.isIntersecting){ en.target.classList.add('visible'); ojo.unobserve(en.target); }
-    }), {threshold:.12});
-    items.forEach(el => ojo.observe(el));
-  }
+  /* ───── Cuenta de días (hora de Colombia) ───── */
+  (function contar(){
+    const hoy = new Date(Date.now() - 5*3600e3);
+    const dias = Math.round((Date.UTC(2026,11,27) - Date.UTC(hoy.getUTCFullYear(), hoy.getUTCMonth(), hoy.getUTCDate())) / 864e5);
+    if (dias < 0){ $('faltan').hidden = true; return; }
+    $('faltan-pre').textContent = dias > 1 ? 'Faltan' : 'El encuentro es';
+    $('faltan-num').textContent = dias > 1 ? dias + ' días' : (dias === 1 ? 'Mañana' : 'Hoy');
+    setTimeout(contar, 60000);
+  })();
 
-  /* ── Cuenta regresiva ── */
-  function contar(){
-    const falta = INICIO - Date.now();
-    if (falta <= 0){
-      $('cuenta').hidden = true;
-      $('hoy').hidden = false;
-      $('hoy').textContent = Date.now() < CIERRE ? '¡Hoy es el día! ☀️' : '';
-      return;
-    }
-    const s = Math.floor(falta/1000);
-    $('c-d').textContent = Math.floor(s/86400);
-    $('c-h').textContent = String(Math.floor(s/3600)%24).padStart(2,'0');
-    $('c-m').textContent = String(Math.floor(s/60)%60).padStart(2,'0');
-    $('c-s').textContent = String(s%60).padStart(2,'0');
+  /* ───── Barra fija para confirmar ───── */
+  let registroVisible = false, confirmado = false;
+  function actualizarBarra(){
+    $('barra').classList.toggle('oculta', registroVisible || confirmado || Date.now() >= CIERRE);
   }
-  contar(); setInterval(contar, 1000);
+  function vigilarBarra(){
+    new IntersectionObserver(([en]) => {
+      registroVisible = en.isIntersecting || en.boundingClientRect.top < 0;
+      actualizarBarra();
+    }, {rootMargin:'0px 0px -120px 0px'}).observe($('registro'));
+  }
+  $('ir').addEventListener('click', () => {
+    $('registro').scrollIntoView({behavior: calmado ? 'auto' : 'smooth', block:'start'});
+    $('nombre').focus({preventScroll:true});
+  });
 
-  /* ── Registro ── */
+  /* ───── Registro ───── */
   const form = $('form'), enviar = $('enviar'), aviso = $('aviso');
   const limpio = t => t.trim().replace(/\s+/g, ' ');
   const celularLimpio = t => t.replace(/\D/g, '').replace(/^57(?=3\d{9}$)/, '');
@@ -532,23 +475,58 @@
     apellido: v => limpio(v).length >= 2,
     celular: v => /^3\d{9}$/.test(celularLimpio(v))
   };
+  let persona = null;
+  $('modo-prueba').hidden = !DEMO;
 
   function marcar(campo, ok){
     form[campo].setAttribute('aria-invalid', String(!ok));
     $('e-' + campo).hidden = ok;
   }
+  function escribirPase(texto){
+    const el = $('pase-nombre');
+    el.textContent = texto || 'Tu nombre aquí';
+    el.classList.toggle('vacio', !texto);
+  }
   Object.keys(valido).forEach(campo => form[campo].addEventListener('input', () => {
-    const ok = valido[campo](form[campo].value);
-    form[campo].closest('.campo').classList.toggle('lleno', ok);
-    if (ok) marcar(campo, true);
+    if (valido[campo](form[campo].value)) marcar(campo, true);
+    escribirPase(limpio(form.nombre.value + ' ' + form.apellido.value));
+  }));
+  // Enter pasa al siguiente campo en el teclado del celular.
+  [['nombre','apellido'],['apellido','celular']].forEach(([a,b]) => form[a].addEventListener('keydown', e => {
+    if (e.key === 'Enter'){ e.preventDefault(); form[b].focus(); }
   }));
 
-  function mostrarPase(nombre, apellido){
-    $('g-nombre').textContent = nombre.split(' ')[0];
-    $('p-nombre').textContent = nombre + ' ' + apellido;
+  function fijarConfirmado(p){
+    persona = p; confirmado = true;
+    escribirPase(p.nombre + ' ' + p.apellido);
+    $('sello').hidden = false;
+    $('pase').classList.add('ok');
     $('abierto').hidden = true;
-    $('gracias').hidden = false;
+    $('listo').hidden = false;
+    actualizarBarra();
   }
+
+  let cierreFiesta = [];
+  function cerrarFiesta(){
+    const fiesta = $('fiesta');
+    if (fiesta.hidden) return;
+    cierreFiesta.forEach(clearTimeout);
+    fiesta.classList.add('sale');
+    setTimeout(() => {
+      fiesta.hidden = true; fiesta.classList.remove('sale'); cieloFiesta.apagar();
+      $('pase').scrollIntoView({behavior: calmado ? 'auto' : 'smooth', block:'start'});
+    }, calmado ? 0 : 500);
+  }
+  function celebrar(nombre){
+    if (calmado){ $('pase').scrollIntoView({block:'start'}); return; }
+    $('fiesta-nombre').textContent = `¡Gracias, ${nombre.split(' ')[0]}!`;
+    $('fiesta').hidden = false;
+    cieloFiesta.medir();
+    cieloFiesta.espectaculo(330);
+    navigator.vibrate?.(60);
+    cierreFiesta = [setTimeout(cerrarFiesta, 4500)];
+  }
+  $('fiesta').addEventListener('click', cerrarFiesta);
 
   form.addEventListener('submit', async e => {
     e.preventDefault();
@@ -570,52 +548,95 @@
     };
 
     enviar.disabled = true;
-    enviar.textContent = 'Reservando tu lugar…';
+    enviar.textContent = 'Confirmando…';
     try{
       if (!DEMO){
         if (!GAS_URL) throw new Error('sin-conexion');
         const corte = new AbortController();
-        const reloj = setTimeout(() => corte.abort(), 25000);
+        const espera = setTimeout(() => corte.abort(), 25000);
         // Sin encabezados extra, para que Google acepte el envío y podamos leer su respuesta.
         const res = await fetch(GAS_URL, {method:'POST', body:JSON.stringify(datos), signal:corte.signal});
-        clearTimeout(reloj);
-        const respuesta = await res.json();
-        if (!respuesta.ok) throw new Error('rechazado');
+        clearTimeout(espera);
+        if (!(await res.json()).ok) throw new Error('rechazado');
         try{ localStorage.setItem(CLAVE, JSON.stringify({nombre:datos.nombre, apellido:datos.apellido})); }catch(_){}
       }
-      mostrarPase(datos.nombre, datos.apellido);
-      $('gracias').focus({preventScroll:true});
-      $('registro').scrollIntoView({behavior:'smooth', block:'start'});
-      estallar(innerWidth/2, innerHeight*.45, 220, 13);
+      document.activeElement?.blur();
+      fijarConfirmado(datos);
+      celebrar(datos.nombre);
     }catch(err){
       console.error(err);
       aviso.textContent = err.message === 'sin-conexion'
-        ? 'El registro todavía no está activo. Inténtalo más tarde.'
-        : 'No pudimos guardar tu registro. Revisa tu internet e inténtalo de nuevo.';
+        ? 'El registro aún no está activo. Vuelve a intentarlo más tarde.'
+        : 'No se guardó tu confirmación. Revisa tu internet y vuelve a tocar el botón.';
       aviso.hidden = false;
     }finally{
       enviar.disabled = false;
-      enviar.textContent = 'Confirmar mi asistencia';
+      enviar.textContent = 'Confirmar asistencia';
     }
   });
 
   $('otro').addEventListener('click', () => {
-    form.reset();
-    document.querySelectorAll('.campo').forEach(c => c.classList.remove('lleno'));
-    $('gracias').hidden = true;
-    $('abierto').hidden = false;
+    form.reset(); confirmado = false; persona = null;
+    escribirPase('');
+    $('vista-pase').hidden = $('ayuda-pase').hidden = true;
+    $('sello').hidden = true; $('pase').classList.remove('ok');
+    $('listo').hidden = true; $('abierto').hidden = false;
     form.nombre.focus();
   });
 
-  // Inclinación del pase al pasar el dedo o el cursor.
-  const pase = $('pase');
-  pase.addEventListener('pointermove', e => {
-    if (calmado) return;
-    const r = pase.getBoundingClientRect();
-    pase.style.setProperty('--ry', ((e.clientX - r.left)/r.width - .5)*16 + 'deg');
-    pase.style.setProperty('--rx', (.5 - (e.clientY - r.top)/r.height)*16 + 'deg');
+  /* ───── Guardar el pase como imagen ───── */
+  const cargar = src => new Promise((ok, mal) => { const i = new Image(); i.onload = () => ok(i); i.onerror = mal; i.src = src; });
+  async function crearPase(nombre){
+    const [marca, eco] = await Promise.all([cargar('assets/logo-metroconcierto.svg'), cargar('assets/logo-ecoxata.png'),
+      document.fonts.load('80px Bebas'), document.fonts.load('400 32px Jost'), document.fonts.load('600 32px Jost')]);
+    const c = document.createElement('canvas'); c.width = 1080; c.height = 1350;
+    const x = c.getContext('2d');
+    const escribir = (t, px, py, fuente, color) => { x.font = fuente; x.fillStyle = color; x.fillText(t, px, py); };
+    x.fillStyle = '#fff'; x.fillRect(0,0,1080,1350);
+    x.textAlign = 'center';
+    x.drawImage(marca, 340, 56, 400, 268);
+    escribir('Hoy queremos cuidar de ti', 540, 450, '104px Bebas', '#000');
+    escribir('Encuentro de agradecimiento de fin de año', 540, 512, '400 34px Jost', '#55585a');
+
+    x.fillStyle = '#0e3330'; x.beginPath(); x.roundRect(64, 568, 952, 660, 40); x.fill();
+    x.drawImage(eco, 268, 624, 544, 114);
+    [['Domingo','27 DIC',230],['Inicio','8:00 a.m.',520],['Santa Verónica','Ecoxata',830]].forEach(([a,b,px]) => {
+      escribir(a, px, 828, '400 30px Jost', '#a9c4c0');
+      escribir(b, px, 906, '76px Bebas', '#fff');
+    });
+    x.strokeStyle = 'rgba(255,255,255,.35)'; x.lineWidth = 3; x.setLineDash([16,14]);
+    x.beginPath(); x.moveTo(112,972); x.lineTo(968,972); x.stroke(); x.setLineDash([]);
+    x.fillStyle = '#fff'; [64,1016].forEach(px => { x.beginPath(); x.arc(px, 972, 28, 0, 7); x.fill(); });
+    escribir('Pase de invitado', 540, 1042, '400 30px Jost', '#a9c4c0');
+    let t = 120; do { x.font = `${t}px Bebas`; t -= 4; } while (x.measureText(nombre.toUpperCase()).width > 860 && t > 40);
+    escribir(nombre, 540, 1154, x.font, '#f0c94a');
+    escribir('Invitan Carlos y Jessica', 540, 1298, '600 34px Jost', '#000');
+    return new Promise(ok => c.toBlob(ok, 'image/png'));
+  }
+
+  $('guardar').addEventListener('click', async e => {
+    const boton = e.currentTarget;
+    boton.disabled = true;
+    try{
+      const blob = await crearPase(persona.nombre + ' ' + persona.apellido);
+      const archivo = new File([blob], 'pase-metroconcierto.png', {type:'image/png'});
+      if (navigator.canShare?.({files:[archivo]})){
+        await navigator.share({files:[archivo]});
+      } else {
+        const a = document.createElement('a');
+        const imagen = await new Promise(ok => { const f = new FileReader(); f.onload = () => ok(f.result); f.readAsDataURL(blob); });
+        a.href = imagen; a.download = archivo.name;
+        document.body.append(a); a.click(); a.remove();
+        $('vista-pase').src = imagen;
+        $('vista-pase').hidden = $('ayuda-pase').hidden = false;
+      }
+    }catch(err){
+      if (err.name !== 'AbortError'){
+        console.error(err);
+        boton.textContent = 'Toma una captura de pantalla de tu pase';
+      }
+    }finally{ boton.disabled = false; }
   });
-  pase.addEventListener('pointerleave', () => { pase.style.setProperty('--rx','0deg'); pase.style.setProperty('--ry','0deg'); });
 
   if (Date.now() >= CIERRE){
     $('abierto').hidden = true;
@@ -623,7 +644,7 @@
   } else if (!DEMO){
     try{
       const antes = JSON.parse(localStorage.getItem(CLAVE));
-      if (antes && antes.nombre) mostrarPase(antes.nombre, antes.apellido);
+      if (antes && antes.nombre) fijarConfirmado(antes);
     }catch(_){}
   }
 </script>
