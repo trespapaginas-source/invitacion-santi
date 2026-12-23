@@ -7,17 +7,17 @@
 <meta name="description" content="Nuestro encuentro de agradecimiento de fin de año. Domingo 27 de diciembre, 8:00 a.m., Ecoxata.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#000000">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="only light">
 
 <meta property="og:title" content="Tienes una invitación de Metroconcierto">
 <meta property="og:description" content="Hoy queremos cuidar de ti. Domingo 27 de diciembre, 8:00 a.m., Ecoxata.">
-<meta property="og:image" content="https://invitacion-santi.pages.dev/preview.png">
+<meta property="og:image" content="https://invitacion-metroconcierto.pages.dev/preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://invitacion-santi.pages.dev/">
+<meta property="og:url" content="https://invitacion-metroconcierto.pages.dev/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://invitacion-santi.pages.dev/preview.png">
+<meta name="twitter:image" content="https://invitacion-metroconcierto.pages.dev/preview.png">
 
 <link rel="icon" href="assets/icono.png">
 <link rel="apple-touch-icon" href="assets/icono.png">
@@ -43,9 +43,9 @@
   }
   *{box-sizing:border-box;margin:0;padding:0;}
   [hidden]{display:none !important;}
-  html{background:var(--blanco);-webkit-text-size-adjust:100%;}
-  body{font:400 16px/24px var(--texto);color:var(--negro);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;}
-  body.en-intro{overflow:hidden;background:var(--negro);}
+  html{background:var(--negro);-webkit-text-size-adjust:100%;}
+  body{min-height:100vh;background:var(--negro);font:400 16px/24px var(--texto);color:var(--negro);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;}
+  body.en-intro{overflow:hidden;}
   img{display:block;max-width:100%;height:auto;}
   h1,h2,.display{font-family:var(--display);font-weight:400;letter-spacing:.01em;}
   a{color:inherit;}
@@ -69,6 +69,7 @@
   #intro{z-index:20;touch-action:manipulation;overflow-y:auto;}
   .fuegos{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
   #intro .fuegos{position:fixed;}
+  #cielo-top{position:fixed;z-index:30;}
   .intro-caja{
     position:relative;min-height:100%;max-width:430px;margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center;
     padding:max(24px,env(safe-area-inset-top)) var(--margen) max(20px,env(safe-area-inset-bottom));
@@ -81,31 +82,48 @@
   .intro-ecoxata{width:216px;margin-top:12px;filter:drop-shadow(0 0 8px #000);}
   .intro-centro p.intro-firma{font-weight:500;font-size:20px;color:var(--oro-claro);margin-top:24px;}
   .intro-pista{font-size:12px;line-height:16px;color:#b9b9b9;margin-top:12px;}
+  .intro-caja{transition:opacity .45s,transform .45s;}
+  #intro.abriendo .intro-caja{opacity:0;transform:scale(.96);}
   .sube{opacity:0;animation:sube .7s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:var(--d);}
   @keyframes sube{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
   #intro.ya .sube{animation-delay:0s;}
 
-  .velo{position:fixed;inset:0;z-index:30;background:var(--blanco);clip-path:circle(0 at 50% 92%);pointer-events:none;}
-  .velo.abre{clip-path:circle(150% at 50% 92%);transition:clip-path .6s cubic-bezier(.6,0,.3,1);}
-  .velo.fuera{opacity:0;transition:opacity .4s;}
-
   /* ───── Invitación ───── */
-  main{max-width:430px;margin:0 auto;padding:0 var(--margen) calc(32px + env(safe-area-inset-bottom));}
-  header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:max(16px,env(safe-area-inset-top)) 0 16px;border-bottom:1px solid var(--linea);}
+  .columna{max-width:430px;margin:0 auto;padding:0 var(--margen);}
+  .noche{background:var(--negro);color:var(--blanco);padding-bottom:52px;}
+  .dia{position:relative;isolation:isolate;padding-bottom:calc(32px + env(safe-area-inset-bottom));}
+  .dia::before{content:'';position:absolute;z-index:-1;top:28px;bottom:0;left:50%;width:100vw;transform:translateX(-50%);background:var(--blanco);}
+  .marcha .dia.paso{animation-duration:1.1s;}
+  header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:max(16px,env(safe-area-inset-top));padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.16);}
   header img{width:108px;}
-  .faltan{text-align:right;font-size:12px;line-height:16px;color:var(--gris);}
-  .faltan b{display:block;font:400 32px/32px var(--display);color:var(--negro);font-variant-numeric:tabular-nums;}
+  .faltan{text-align:right;font-size:12px;line-height:16px;color:#b9b9b9;}
+  .faltan b{display:block;font:400 32px/32px var(--display);color:var(--oro-claro);font-variant-numeric:tabular-nums;}
 
-  .mensaje{padding:24px 0;}
+  .mensaje{padding-top:24px;}
   .mensaje h1{font-size:clamp(52px,16.6vw,68px);line-height:.9;outline:none;text-wrap:balance;}
   .mensaje h2{font:600 16px/24px var(--texto);margin-top:12px;padding-left:12px;border-left:3px solid var(--oro);text-wrap:balance;}
-  .mensaje p{margin-top:12px;color:#222;text-wrap:pretty;}
+  .mensaje p{margin-top:12px;color:#e4e4e4;text-wrap:pretty;}
   .mensaje h2 + p{margin-top:16px;}
-  .firma{display:flex;align-items:baseline;gap:8px;margin-top:16px;font-size:14px;color:var(--gris);}
-  .firma strong{font:400 24px/24px var(--display);color:var(--negro);letter-spacing:.02em;}
+  .mensaje p.destacado{font-weight:600;font-size:20px;line-height:28px;color:var(--oro-claro);text-wrap:balance;}
+  .mensaje p.firma{display:flex;align-items:baseline;gap:8px;margin-top:16px;font-size:14px;color:#b9b9b9;}
+  .firma strong{font:400 24px/24px var(--display);color:var(--blanco);letter-spacing:.02em;}
+
+  .paso,.luz{opacity:0;}
+  .marcha .paso{animation:paso .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--t) + .5s);}
+  @keyframes paso{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .luz{display:inline-block;}
+  .marcha .luz{animation:luz 1s ease-out both;animation-delay:calc(var(--t) + .5s);}
+  @keyframes luz{
+    0%{opacity:0;transform:scale(1.45);filter:blur(10px);color:var(--oro-claro);text-shadow:0 0 32px var(--oro);}
+    55%{opacity:1;transform:scale(1);filter:blur(0);color:var(--oro-claro);text-shadow:0 0 24px var(--oro);}
+    100%{opacity:1;transform:none;filter:none;color:var(--blanco);text-shadow:none;}
+  }
+  .marcha.ya .paso,.marcha.ya .luz{animation-delay:0s;}
+  .ver{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1);}
+  .ver.visible{opacity:1;transform:none;}
 
   /* ───── Pase ───── */
-  .pase{background:var(--laguna);color:var(--blanco);border-radius:var(--r-pase);position:relative;overflow:hidden;scroll-margin-top:12px;}
+  .pase{background:var(--laguna);color:var(--blanco);border-radius:var(--r-pase);position:relative;overflow:hidden;scroll-margin-top:12px;margin-top:-28px;box-shadow:0 0 0 1px rgba(255,255,255,.12);}
   .pase-sup{padding:20px 16px 16px;}
   .pase-sup > img{width:176px;margin:0 auto;}
   .datos{display:grid;grid-template-columns:1fr .85fr 1.2fr;margin-top:16px;border-block:1px solid rgba(255,255,255,.2);}
@@ -114,7 +132,7 @@
   .datos dt{font-size:12px;line-height:16px;color:#a9c4c0;}
   .datos dd{font:400 28px/32px var(--display);white-space:nowrap;}
   .datos dd + dd{font:400 12px/16px var(--texto);color:#dbe7e5;}
-  .acciones{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;}
+  .acciones{margin-top:12px;}
 
   .corte{position:relative;height:0;border-top:2px dashed rgba(255,255,255,.3);margin:0 14px;}
   .corte::before,.corte::after{content:'';position:absolute;top:-11px;width:20px;height:20px;border-radius:50%;background:var(--blanco);}
@@ -125,6 +143,7 @@
   .talon span{display:block;font-size:12px;line-height:16px;color:#a9c4c0;}
   .talon strong{display:block;font:400 28px/32px var(--display);letter-spacing:.02em;color:var(--oro-claro);overflow-wrap:anywhere;}
   .talon strong.vacio{color:rgba(255,255,255,.32);}
+  .talon span.codigo{margin-top:4px;font-size:11px;letter-spacing:.08em;font-variant-numeric:tabular-nums;}
   .sello{
     flex:none;font:400 20px/1 var(--display);letter-spacing:.06em;color:var(--oro-claro);
     border:2px solid var(--oro-claro);border-radius:4px;padding:8px 8px 6px;transform:rotate(-7deg);
@@ -153,7 +172,6 @@
   .trampa{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;}
   .listo{display:grid;gap:12px;}
   .listo h2 + p{margin-top:-8px;}
-  .vista-pase{width:100%;border:1px solid var(--linea);border-radius:var(--r-control);-webkit-touch-callout:default;}
   .enlace{background:none;border:0;min-height:44px;font:500 14px var(--texto);color:var(--gris);text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
 
   .barra{
@@ -164,12 +182,29 @@
   .barra.oculta{transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility 0s .25s;}
 
   /* ───── Celebración ───── */
-  #fiesta{z-index:40;display:grid;place-items:center;text-align:center;padding:var(--margen);animation:aparece .3s both;}
-  #fiesta.sale{opacity:0;transition:opacity .5s;pointer-events:none;}
+  #fiesta{z-index:40;overflow-y:auto;text-align:center;animation:aparece .35s both;}
+  #fiesta.sale{opacity:0;transition:opacity .4s;pointer-events:none;}
   @keyframes aparece{from{opacity:0}to{opacity:1}}
-  #fiesta > div{position:relative;text-shadow:0 0 16px #000,0 0 6px #000;}
-  #fiesta h2{font-size:56px;line-height:.95;}
-  #fiesta p{margin-top:12px;color:var(--oro-claro);font-weight:500;}
+  #fiesta .fuegos{position:fixed;}
+  .fiesta-caja{position:relative;min-height:100%;max-width:430px;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:max(16px,env(safe-area-inset-top)) var(--margen) max(12px,env(safe-area-inset-bottom));}
+  .fiesta-caja h2{font-size:48px;line-height:.95;outline:none;text-shadow:0 0 16px #000,0 0 6px #000;animation:golpe .7s cubic-bezier(.2,1.5,.4,1) .15s both;}
+  .fiesta-caja h2 + p{margin-top:8px;color:var(--oro-claro);font-weight:500;font-size:14px;line-height:20px;text-shadow:0 0 8px #000;}
+  @keyframes golpe{from{opacity:0;transform:scale(2.2)}to{opacity:1;transform:none}}
+  .credencial{width:min(100%,43vh);aspect-ratio:4/5;margin:16px 0;perspective:900px;}
+  .credencial .giro{height:100%;opacity:0;}
+  .credencial.lista .giro{animation:giro 1.2s cubic-bezier(.2,.9,.25,1.2) .2s both;}
+  @keyframes giro{from{opacity:0;transform:translateY(80px) rotateY(-110deg) scale(.5)}35%{opacity:1}to{opacity:1;transform:none}}
+  .credencial .tarjeta{position:relative;height:100%;border-radius:16px;overflow:hidden;box-shadow:0 0 48px rgba(217,171,25,.45);
+    transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .15s ease-out;}
+  .credencial img{width:100%;height:100%;-webkit-touch-callout:default;}
+  .credencial .tarjeta::after{content:'';position:absolute;inset:0;pointer-events:none;transform:translateX(-120%);
+    background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.3) 50%,transparent 60%);animation:reflejo 3.2s ease-in-out 1.4s infinite;}
+  @keyframes reflejo{0%{transform:translateX(-120%)}45%,100%{transform:translateX(120%)}}
+  .fiesta-caja .nota{color:#cfcfcf;margin-top:8px;}
+  .fiesta-caja .enlace{color:#cfcfcf;}
+  .gira{width:18px;height:18px;border:2px solid rgba(0,0,0,.25);border-top-color:#000;border-radius:50%;animation:vuelta .7s linear infinite;}
+  @keyframes vuelta{to{transform:rotate(1turn)}}
 
   @media (max-height:640px){
     .intro-logo{width:112px;margin-top:0;}
@@ -200,95 +235,104 @@
     <span class="intro-pista sube" style="--d:2.9s">Toca el cielo para lanzar fuegos artificiales</span>
   </div>
 </section>
-<div class="velo" id="velo" aria-hidden="true"></div>
+<canvas class="fuegos" id="cielo-top" aria-hidden="true"></canvas>
 
 <!-- 2. Invitación -->
 <main id="invitacion" hidden>
-  <header>
-    <img src="assets/logo-metroconcierto.svg" alt="Metroconcierto Entertainment" width="730" height="489">
-    <p class="faltan" id="faltan"><span id="faltan-pre">Faltan</span><b id="faltan-num"></b></p>
-  </header>
+  <div class="noche">
+    <div class="columna">
+      <header>
+        <img class="paso" style="--t:0s" src="assets/logo-metroconcierto-blanco.svg" alt="Metroconcierto Entertainment" width="730" height="489">
+        <p class="faltan paso" style="--t:.15s" id="faltan"><span id="faltan-pre">Faltan</span><b id="faltan-num"></b></p>
+      </header>
 
-  <section class="mensaje">
-    <h1 id="titulo" tabindex="-1">Hoy queremos cuidar de ti</h1>
-    <h2>Nuestro encuentro de agradecimiento de fin de año</h2>
-    <p>Durante todo el año has trabajado para que miles de personas vivan momentos inolvidables. <strong>Hoy queremos que seas tú quien disfrute de uno.</strong></p>
-    <p>Gracias por tu entrega, por tu esfuerzo, por todo aquello que haces, incluso cuando nadie lo ve.</p>
-    <p class="firma">Invitan <strong>Carlos y Jessica</strong></p>
-  </section>
+      <section class="mensaje">
+        <h1 id="titulo" tabindex="-1"><span class="luz" style="--t:.35s">Hoy</span> <span class="luz" style="--t:.55s">queremos</span> <span class="luz" style="--t:.75s">cuidar</span> <span class="luz" style="--t:.9s">de</span> <span class="luz" style="--t:1.05s">ti</span></h1>
+        <h2 class="paso" style="--t:1.6s">Nuestro encuentro de agradecimiento de fin de año</h2>
+        <p class="paso" style="--t:2.2s">Durante todo el año has trabajado para que miles de personas vivan momentos inolvidables.</p>
+        <p class="paso destacado" style="--t:3s">Hoy queremos que seas tú quien disfrute de uno.</p>
+        <p class="paso" style="--t:3.8s">Gracias por tu entrega, por tu esfuerzo, por todo aquello que haces, incluso cuando nadie lo ve.</p>
+        <p class="firma paso" style="--t:4.5s">Invitan <strong>Carlos y Jessica</strong></p>
+      </section>
+    </div>
+  </div>
 
-  <section class="pase" id="pase" aria-label="Tu pase de invitado">
-    <div class="pase-sup">
-      <img src="assets/logo-ecoxata.png" alt="Ecoxata" width="363" height="76">
-      <dl class="datos">
-        <div><dt>Domingo</dt><dd>27 DIC</dd><dd>2026</dd></div>
-        <div><dt>Inicio</dt><dd>8:00</dd><dd>a.m.</dd></div>
-        <div><dt>Atlántico</dt><dd>Ecoxata</dd><dd>Santa Verónica</dd></div>
-      </dl>
-      <div class="acciones">
-        <a class="btn linea-blanca" href="https://www.google.com/maps/search/?api=1&query=Ecoxata+Santa+Ver%C3%B3nica+Atl%C3%A1ntico" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.500"/></svg>Cómo llegar</a>
-        <a class="btn linea-blanca" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Encuentro%20Metroconcierto%20en%20Ecoxata%2C%208%3A00%20a.m.&dates=20261227%2F20261228&location=Ecoxata%2C%20Santa%20Ver%C3%B3nica%2C%20Atl%C3%A1ntico&details=Inicio%208%3A00%20a.m.%20Invitan%20Carlos%20y%20Jessica.">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Agendar fecha</a>
+  <div class="columna dia paso" style="--t:4.8s">
+    <section class="pase" id="pase" aria-label="Tu pase de invitado">
+      <div class="pase-sup">
+        <img src="assets/logo-ecoxata.png" alt="Ecoxata" width="363" height="76">
+        <dl class="datos">
+          <div><dt>Domingo</dt><dd>27 DIC</dd><dd>2026</dd></div>
+          <div><dt>Inicio</dt><dd>8:00</dd><dd>a.m.</dd></div>
+          <div><dt>Atlántico</dt><dd>Ecoxata</dd><dd>Santa Verónica</dd></div>
+        </dl>
+        <div class="acciones">
+          <a class="btn linea-blanca" href="https://www.google.com/maps/search/?api=1&query=Ecoxata+Santa+Ver%C3%B3nica+Atl%C3%A1ntico" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Cómo llegar</a>
+        </div>
       </div>
-    </div>
-    <div class="corte" aria-hidden="true"></div>
-    <div class="talon">
-      <div><span>Pase de invitado</span><strong class="vacio" id="pase-nombre">Tu nombre aquí</strong></div>
-      <b class="sello" id="sello" hidden>Confirmado</b>
-    </div>
-  </section>
+      <div class="corte" aria-hidden="true"></div>
+      <div class="talon">
+        <div><span>Pase de invitado</span><strong class="vacio" id="pase-nombre">Tu nombre aquí</strong><span class="codigo" id="pase-codigo" hidden></span></div>
+        <b class="sello" id="sello" hidden>Confirmado</b>
+      </div>
+    </section>
 
-  <section class="registro" id="registro">
-    <div id="abierto">
-      <h2>Confirma tu asistencia</h2>
-      <p>Tu nombre aparecerá en el pase. Toma menos de un minuto.</p>
-      <form id="form" novalidate>
-        <input class="trampa" type="text" name="no_llenar" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <div class="campo">
-          <label for="nombre">Nombre</label>
-          <input id="nombre" name="nombre" type="text" autocomplete="given-name" autocapitalize="words" enterkeyhint="next" maxlength="60">
-          <p class="error" id="e-nombre" hidden>Escribe tu nombre.</p>
-        </div>
-        <div class="campo">
-          <label for="apellido">Apellido</label>
-          <input id="apellido" name="apellido" type="text" autocomplete="family-name" autocapitalize="words" enterkeyhint="next" maxlength="60">
-          <p class="error" id="e-apellido" hidden>Escribe tu apellido.</p>
-        </div>
-        <div class="campo ancho">
-          <label for="celular">Número de celular</label>
-          <input id="celular" name="celular" type="tel" inputmode="numeric" autocomplete="tel-national" enterkeyhint="send" placeholder="300 123 4567" maxlength="17">
-          <p class="error" id="e-celular" hidden>Escribe los 10 dígitos de tu celular, empezando por 3.</p>
-        </div>
-        <p class="nota alerta" id="aviso" role="alert" hidden></p>
-        <button type="submit" class="btn" id="enviar">Confirmar asistencia</button>
-        <p class="nota" id="modo-prueba" hidden>Modo de prueba: no se guarda ningún dato.</p>
-      </form>
-    </div>
+    <section class="registro ver" id="registro">
+      <div id="abierto">
+        <h2>Confirma tu asistencia</h2>
+        <p>Tu nombre aparecerá en el pase. Toma menos de un minuto.</p>
+        <form id="form" novalidate>
+          <input class="trampa" type="text" name="no_llenar" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="campo">
+            <label for="nombre">Nombre</label>
+            <input id="nombre" name="nombre" type="text" autocomplete="given-name" autocapitalize="words" enterkeyhint="next" maxlength="60">
+            <p class="error" id="e-nombre" hidden>Escribe tu nombre.</p>
+          </div>
+          <div class="campo">
+            <label for="apellido">Apellido</label>
+            <input id="apellido" name="apellido" type="text" autocomplete="family-name" autocapitalize="words" enterkeyhint="next" maxlength="60">
+            <p class="error" id="e-apellido" hidden>Escribe tu apellido.</p>
+          </div>
+          <div class="campo ancho">
+            <label for="celular">Número de celular</label>
+            <input id="celular" name="celular" type="tel" inputmode="numeric" autocomplete="tel-national" enterkeyhint="send" placeholder="300 123 4567" maxlength="17">
+            <p class="error" id="e-celular" hidden>Escribe los 10 dígitos de tu celular, empezando por 3.</p>
+          </div>
+          <p class="nota alerta" id="aviso" role="alert" hidden></p>
+          <button type="submit" class="btn" id="enviar">Confirmar asistencia</button>
+          <p class="nota" id="modo-prueba" hidden>Modo de prueba: no se guarda ningún dato.</p>
+        </form>
+      </div>
 
-    <div class="listo" id="listo" hidden>
-      <h2>Asistencia confirmada</h2>
-      <p>Nos vemos el domingo 27 a las 8:00 a.m. Guarda tu pase.</p>
-      <button type="button" class="btn" id="guardar">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Guardar mi pase</button>
-      <p class="nota" id="ayuda-pase" hidden>Si no se descargó, mantén presionada la imagen para guardarla.</p>
-      <img class="vista-pase" id="vista-pase" alt="Tu pase de invitado" hidden>
-      <button type="button" class="enlace" id="otro">Registrar a otra persona</button>
-    </div>
+      <div class="listo" id="listo" hidden>
+        <h2>Asistencia confirmada</h2>
+        <p>Nos vemos el domingo 27 a las 8:00 a.m.</p>
+        <button type="button" class="btn" id="ver-pase">Ver mi pase</button>
+        <button type="button" class="enlace" id="otro">Registrar a otra persona</button>
+      </div>
 
-    <div class="listo" id="concluido" hidden>
-      <h2>Este encuentro ya se realizó</h2>
-      <p>Gracias por hacer parte de este año.</p>
-    </div>
-  </section>
+      <div class="listo" id="concluido" hidden>
+        <h2>Este encuentro ya se realizó</h2>
+        <p>Gracias por hacer parte de este año.</p>
+      </div>
+    </section>
+  </div>
 </main>
 
 <div class="barra oculta" id="barra"><button type="button" class="btn" id="ir">Confirmar asistencia</button></div>
 
-<!-- 3. Celebración al confirmar -->
-<div id="fiesta" role="status" hidden>
+<!-- 3. Celebración y pase -->
+<div id="fiesta" role="dialog" aria-modal="true" aria-labelledby="fiesta-nombre" hidden>
   <canvas class="fuegos" id="cielo-fiesta" aria-hidden="true"></canvas>
-  <div><h2 id="fiesta-nombre"></h2><p>Tu lugar en Ecoxata está reservado</p></div>
+  <div class="fiesta-caja">
+    <h2 id="fiesta-nombre" tabindex="-1"></h2>
+    <p>Tu lugar está reservado. Este es tu pase.</p>
+    <div class="credencial" id="credencial"><div class="giro"><div class="tarjeta" id="tarjeta"><img id="vista-pase" alt="Tu pase de invitado"></div></div></div>
+    <button type="button" class="btn" id="guardar">Guardar mi pase</button>
+    <p class="nota" id="ayuda-pase" hidden>Si no se descargó, mantén presionada la imagen para guardarla.</p>
+    <button type="button" class="enlace" id="cerrar">Volver a la invitación</button>
+  </div>
 </div>
 
 <script>
@@ -299,7 +343,6 @@
      ══════════════════════════════════════════════════════════════ */
   const GAS_URL = "";
 
-  const INICIO = new Date('2026-12-27T08:00:00-05:00');
   const CIERRE = new Date('2026-12-28T00:00:00-05:00');
   // Agregando ?demo al final del link se puede probar sin guardar nada.
   const DEMO = new URLSearchParams(location.search).has('demo');
@@ -308,49 +351,76 @@
   const $ = id => document.getElementById(id);
 
   /* ───── Motor de fuegos artificiales ───── */
-  function crearFuegos(lienzo){
+  const ORO = [255,196,60], BLANCO = [255,255,255];
+  const COLORES = [ORO, [255,56,96], [50,190,255], [170,95,255], [40,230,140], [255,120,30], [255,75,195]];
+  const azar = (a, b) => a + Math.random()*(b - a);
+  const uno = lista => lista[Math.floor(Math.random()*lista.length)];
+  // Menos partículas en celulares modestos.
+  const POTENCIA = (navigator.hardwareConcurrency || 8) <= 4 ? .7 : 1;
+
+  function crearFuegos(lienzo, estela = .76){
     const ctx = lienzo.getContext('2d');
-    const TONOS = [[255,200,70],[255,226,150],[255,255,255],[255,150,40],[217,171,25]];
     let W = 0, H = 0, cohetes = [], chispas = [], destellos = [], cuadro = null, previo = 0, reloj = null;
-    const azar = (a, b) => a + Math.random()*(b - a);
 
     function medir(){
       const d = Math.min(devicePixelRatio || 1, 2);
       W = lienzo.clientWidth; H = lienzo.clientHeight;
       lienzo.width = W*d; lienzo.height = H*d; ctx.setTransform(d,0,0,d,0,0);
     }
+    const escala = () => Math.min(W, 520) / 390;
+
+    // Una capa es una esfera de chispas: el borde queda más denso, como un fuego real.
+    function capa(x, y, {n, v, tono, tono2, tipo = 'peonia', max, roce = .95, g = .038, ancho = [1.1,2.2]}){
+      const k = escala();
+      for (let i = 0; i < n*POTENCIA; i++){
+        const giro = Math.random()*Math.PI*2, z = Math.random()*2 - 1, plano = Math.sqrt(1 - z*z);
+        const vel = azar(...v) * k * (i % 5 === 0 ? azar(.4,.75) : 1);
+        chispas.push({x, y, vx:Math.cos(giro)*plano*vel, vy:Math.sin(giro)*plano*vel,
+          tono: tono2 && i % 2 ? tono2 : tono, tipo, vida:0, max:azar(...max), roce, g, ancho:azar(...ancho)});
+      }
+    }
+
+    function explotar(x, y){
+      if (!W) medir();
+      const dado = Math.random(), tono = uno(COLORES);
+      if (dado < .2) capa(x, y, {n:90, v:[3.2,4.4], tono:ORO, tipo:'sauce', max:[100,150], roce:.965, g:.045});
+      else capa(x, y, {n:120, v:[5.4,6.6], tono, tono2: dado < .6 ? uno(COLORES) : null, tipo: dado > .75 ? 'brillo' : 'peonia', max:[55,88]});
+      destellos.push({x, y, tono, a:1, r:120*escala()});
+    }
+
+    // El gran estallido de apertura: varias esferas de colores a la vez.
+    function estallidoGigante(x, y){
+      if (!W) medir();
+      const t = [...COLORES].sort(() => Math.random() - .5);
+      capa(x, y, {n:170, v:[13,15.5], tono:t[0], tono2:t[1], max:[70,115], ancho:[2,3.6]});
+      capa(x, y, {n:130, v:[9,10.5], tono:t[2], tono2:t[3], max:[65,105], ancho:[2,3]});
+      capa(x, y, {n:90,  v:[5.5,6.8], tono:t[4], max:[60,95], ancho:[1.6,2.6]});
+      capa(x, y, {n:50,  v:[2.4,3.6], tono:ORO, tono2:t[5], tipo:'brillo', max:[60,100]});
+      destellos.push({x, y, tono:t[0], a:.8, r:Math.max(W,H)*.6});
+      destellos.push({x, y, tono:BLANCO, a:1.3, r:120*escala()});
+      encender();
+    }
 
     function lanzar(x = azar(W*.12, W*.88), y = azar(H*.1, H*.42)){
       if (calmado) return;
       if (!W) medir();
-      const g = .17;
-      cohetes.push({x:x + azar(-30,30), y:H + 4, destino:y, vx:0, vy:-Math.sqrt(2*g*(H - y)), g, meta:x});
-      cohetes[cohetes.length-1].vx = (x - cohetes[cohetes.length-1].x) / (-cohetes[cohetes.length-1].vy/g);
+      const g = .17, desde = x + azar(-30,30), vy = -Math.sqrt(2*g*(H - y));
+      cohetes.push({x:desde, y:H + 4, destino:y, vx:(x - desde)/(-vy/g), vy, g});
+      encender();
+    }
+    function estallarYa(x, y){ explotar(x, y); encender(); }
+
+    // Cohete que sale desde un punto y avisa al explotar.
+    function cohete(x0, y0, x1, y1, ms, alExplotar){
+      if (!W) medir();
+      cohetes.push({guiado:true, x:x0, y:y0, x0, y0, x1, y1, inicio:performance.now(), ms, alExplotar});
       encender();
     }
 
-    function explotar(x, y){
-      const tipo = Math.random() < .3 ? 'sauce' : (Math.random() < .4 ? 'brillo' : 'peonia');
-      const tono = tipo === 'sauce' ? TONOS[0] : TONOS[Math.floor(Math.random()*TONOS.length)];
-      const radio = Math.min(W, 430) / 390;
-      const n = tipo === 'sauce' ? 90 : 130;
-      for (let i = 0; i < n; i++){
-        // Dirección repartida sobre una esfera: el borde queda más denso, como un fuego real.
-        const giro = Math.random()*Math.PI*2, z = Math.random()*2 - 1, plano = Math.sqrt(1 - z*z);
-        const v = (tipo === 'sauce' ? azar(3.2,4.2) : azar(5.4,6.4)) * radio * (i % 5 === 0 ? azar(.35,.7) : 1);
-        chispas.push({
-          x, y, vx:Math.cos(giro)*plano*v, vy:Math.sin(giro)*plano*v, tono, tipo,
-          vida:0, max: tipo === 'sauce' ? azar(100,150) : azar(55,85),
-          roce: tipo === 'sauce' ? .965 : .95, g: tipo === 'sauce' ? .045 : .038, ancho:azar(1.1,2.2)
-        });
-      }
-      destellos.push({x, y, tono, a:1, r:110*radio});
-    }
-
     function pintar(t){
-      const dt = Math.min(3, (t - previo) / 16.67 || 1); previo = t;
+      const dt = Math.max(0, Math.min(3, (t - previo) / 16.67)); previo = t;
       ctx.globalCompositeOperation = 'destination-out';
-      ctx.fillStyle = `rgba(0,0,0,${1 - Math.pow(.76, dt)})`;
+      ctx.fillStyle = `rgba(0,0,0,${1 - Math.pow(estela, dt)})`;
       ctx.fillRect(0,0,W,H);
       ctx.globalCompositeOperation = 'lighter';
       ctx.lineCap = 'round';
@@ -358,20 +428,34 @@
       destellos = destellos.filter(d => d.a > .03);
       for (const d of destellos){
         const luz = ctx.createRadialGradient(d.x,d.y,0,d.x,d.y,d.r);
-        luz.addColorStop(0, `rgba(${d.tono},${.28*d.a})`); luz.addColorStop(1, `rgba(${d.tono},0)`);
+        luz.addColorStop(0, `rgba(${d.tono},${Math.min(.8, .28*d.a)})`); luz.addColorStop(1, `rgba(${d.tono},0)`);
         ctx.fillStyle = luz; ctx.fillRect(d.x-d.r, d.y-d.r, d.r*2, d.r*2);
         d.a *= Math.pow(.86, dt);
       }
 
-      cohetes = cohetes.filter(c => {
+      const chispaCola = (x, y, ancho) => chispas.push({x, y, vx:azar(-.6,.6), vy:azar(0,1.4), tono:ORO, tipo:'estela', vida:0, max:azar(14,30), roce:.96, g:.03, ancho});
+      const siguen = [], explotan = [];
+      for (const c of cohetes){
         const px = c.x, py = c.y;
-        c.x += c.vx*dt; c.y += c.vy*dt; c.vy += c.g*dt;
-        ctx.strokeStyle = 'rgba(255,214,140,.9)'; ctx.lineWidth = 2;
+        let llego;
+        if (c.guiado){
+          const avance = Math.min(1, (t - c.inicio) / c.ms), suave = 1 - Math.pow(1 - Math.max(0, avance), 2);
+          c.x = c.x0 + (c.x1 - c.x0)*suave; c.y = c.y0 + (c.y1 - c.y0)*suave;
+          chispaCola(c.x, c.y, 2); chispaCola(c.x, c.y, 1.4);
+          llego = avance >= 1;
+        } else {
+          c.x += c.vx*dt; c.y += c.vy*dt; c.vy += c.g*dt;
+          if (Math.random() < .5) chispaCola(c.x, c.y, 1);
+          llego = c.vy >= -1.2 || c.y <= c.destino;
+        }
+        ctx.strokeStyle = 'rgba(255,224,160,.95)'; ctx.lineWidth = c.guiado ? 4 : 2;
         ctx.beginPath(); ctx.moveTo(px,py); ctx.lineTo(c.x,c.y); ctx.stroke();
-        if (Math.random() < .5) chispas.push({x:c.x, y:c.y, vx:azar(-.5,.5), vy:azar(0,1), tono:TONOS[3], tipo:'estela', vida:0, max:azar(12,26), roce:.96, g:.03, ancho:1});
-        if (c.vy >= -1.2 || c.y <= c.destino){ explotar(c.x, c.y); return false; }
-        return true;
-      });
+        (llego ? explotan : siguen).push(c);
+      }
+      cohetes = siguen;
+      for (const c of explotan){
+        if (c.guiado){ estallidoGigante(c.x, c.y); c.alExplotar?.(); } else explotar(c.x, c.y);
+      }
 
       chispas = chispas.filter(p => {
         p.vida += dt;
@@ -380,8 +464,8 @@
         p.vx *= roce; p.vy = p.vy*roce + p.g*dt; p.x += p.vx*dt; p.y += p.vy*dt;
         const resto = 1 - p.vida/p.max;
         if (p.tipo === 'brillo' && resto < .45 && Math.random() < .55) return true;
-        const nucleo = p.vida < 8 && p.tipo !== 'estela';
-        ctx.strokeStyle = `rgba(${nucleo ? '255,250,230' : p.tono},${Math.min(1, resto*1.6)})`;
+        const nucleo = p.vida < 3 && p.tipo !== 'estela';
+        ctx.strokeStyle = `rgba(${nucleo ? '255,250,235' : p.tono},${Math.min(1, resto*1.6)})`;
         ctx.lineWidth = p.ancho * (.5 + resto*.6);
         ctx.beginPath(); ctx.moveTo(px,py); ctx.lineTo(p.x,p.y); ctx.stroke();
         if (p.tipo === 'brillo' && resto < .35 && Math.random() < .04){
@@ -393,7 +477,7 @@
       if (cohetes.length || chispas.length || destellos.length) cuadro = requestAnimationFrame(pintar);
       else { cuadro = null; ctx.clearRect(0,0,W,H); }
     }
-    function encender(){ if (!cuadro){ previo = performance.now(); cuadro = requestAnimationFrame(pintar); } }
+    function encender(){ if (!cuadro && !calmado){ previo = performance.now(); cuadro = requestAnimationFrame(pintar); } }
 
     function espectaculo(cada){
       parar();
@@ -404,16 +488,19 @@
     function apagar(){ parar(); cancelAnimationFrame(cuadro); cuadro = null; cohetes = []; chispas = []; destellos = []; ctx.clearRect(0,0,W,H); }
 
     addEventListener('resize', () => { if (lienzo.clientWidth) medir(); });
-    return {medir, lanzar, espectaculo, apagar};
+    return {medir, lanzar, estallarYa, cohete, espectaculo, parar, apagar};
   }
 
   const cielo = crearFuegos($('cielo'));
-  const cieloFiesta = crearFuegos($('cielo-fiesta'));
+  const cieloTop = crearFuegos($('cielo-top'), .8);
+  const cieloFiesta = crearFuegos($('cielo-fiesta'), .8);
   cielo.medir();
   cielo.espectaculo(900);
 
-  /* ───── Bienvenida → invitación ───── */
-  const intro = $('intro'), invitacion = $('invitacion'), velo = $('velo');
+  /* ───── Apertura ───── */
+  const intro = $('intro'), invitacion = $('invitacion');
+  let barraLista = false, registroVisible = false, confirmado = false, abierta = false;
+
   intro.addEventListener('pointerdown', e => {
     if (e.target.closest('#abrir')) return;
     intro.classList.add('ya');
@@ -421,23 +508,42 @@
   });
 
   function mostrarInvitacion(){
+    if (abierta) return;
+    abierta = true;
     cielo.apagar();
     intro.hidden = true;
     invitacion.hidden = false;
     document.body.classList.remove('en-intro');
-    document.querySelector('meta[name=theme-color]').content = '#ffffff';
     scrollTo(0,0);
+    invitacion.classList.add('marcha');
     $('titulo').focus({preventScroll:true});
-    vigilarBarra();
+    vigilar();
+
+    const terminar = () => { barraLista = true; actualizarBarra(); };
+    const reloj = setTimeout(terminar, 6000);
+    // Si la persona toca o se desplaza, todo aparece de una vez.
+    const saltar = () => {
+      clearTimeout(reloj); invitacion.classList.add('ya'); terminar();
+      ['pointerdown','wheel','touchmove','keydown'].forEach(n => removeEventListener(n, saltar));
+    };
+    setTimeout(() => ['pointerdown','wheel','touchmove','keydown'].forEach(n => addEventListener(n, saltar, {passive:true})), 700);
   }
 
   $('abrir').addEventListener('click', e => {
     e.currentTarget.disabled = true;
     if (calmado){ mostrarInvitacion(); return; }
-    [[.5,.22],[.22,.34],[.78,.3]].forEach(([x,y], i) => setTimeout(() => cielo.lanzar(innerWidth*x, innerHeight*y), i*120));
-    setTimeout(() => velo.classList.add('abre'), 1400);
-    setTimeout(() => { mostrarInvitacion(); velo.classList.add('fuera'); }, 2050);
-    setTimeout(() => velo.hidden = true, 2500);
+    const r = e.currentTarget.getBoundingClientRect();
+    intro.classList.add('abriendo');
+    cielo.parar();
+    cieloTop.medir();
+    cieloTop.cohete(r.left + r.width/2, r.top, innerWidth/2, innerHeight*.36, 750, () => {
+      mostrarInvitacion();
+      navigator.vibrate?.(80);
+      [[.2,.2],[.82,.26],[.5,.12],[.16,.56],[.86,.6],[.5,.7]].forEach(([x,y], i) =>
+        setTimeout(() => cieloTop.estallarYa(innerWidth*x, innerHeight*y), 350 + i*230));
+    });
+    // Respaldo por si el navegador pausa la animación.
+    setTimeout(mostrarInvitacion, 2200);
   });
 
   /* ───── Cuenta de días (hora de Colombia) ───── */
@@ -450,18 +556,19 @@
     setTimeout(contar, 60000);
   })();
 
-  /* ───── Barra fija para confirmar ───── */
-  let registroVisible = false, confirmado = false;
+  /* ───── Barra fija y aparición al desplazarse ───── */
   function actualizarBarra(){
-    $('barra').classList.toggle('oculta', registroVisible || confirmado || Date.now() >= CIERRE);
+    $('barra').classList.toggle('oculta', !barraLista || registroVisible || confirmado || Date.now() >= CIERRE);
   }
-  function vigilarBarra(){
+  function vigilar(){
     new IntersectionObserver(([en]) => {
       registroVisible = en.isIntersecting || en.boundingClientRect.top < 0;
+      if (registroVisible) $('registro').classList.add('visible');
       actualizarBarra();
-    }, {rootMargin:'0px 0px -120px 0px'}).observe($('registro'));
+    }, {rootMargin:'0px 0px -100px 0px'}).observe($('registro'));
   }
   $('ir').addEventListener('click', () => {
+    $('registro').classList.add('visible');
     $('registro').scrollIntoView({behavior: calmado ? 'auto' : 'smooth', block:'start'});
     $('nombre').focus({preventScroll:true});
   });
@@ -475,17 +582,19 @@
     apellido: v => limpio(v).length >= 2,
     celular: v => /^3\d{9}$/.test(celularLimpio(v))
   };
-  let persona = null;
+  let persona = null, imagenPase = null;
   $('modo-prueba').hidden = !DEMO;
 
   function marcar(campo, ok){
     form[campo].setAttribute('aria-invalid', String(!ok));
     $('e-' + campo).hidden = ok;
   }
-  function escribirPase(texto){
+  function escribirPase(texto, codigo){
     const el = $('pase-nombre');
     el.textContent = texto || 'Tu nombre aquí';
     el.classList.toggle('vacio', !texto);
+    $('pase-codigo').textContent = codigo ? 'N.º ' + codigo : '';
+    $('pase-codigo').hidden = !codigo;
   }
   Object.keys(valido).forEach(campo => form[campo].addEventListener('input', () => {
     if (valido[campo](form[campo].value)) marcar(campo, true);
@@ -497,36 +606,15 @@
   }));
 
   function fijarConfirmado(p){
-    persona = p; confirmado = true;
-    escribirPase(p.nombre + ' ' + p.apellido);
+    persona = p; confirmado = true; imagenPase = null;
+    escribirPase(p.nombre + ' ' + p.apellido, p.codigo);
     $('sello').hidden = false;
     $('pase').classList.add('ok');
     $('abierto').hidden = true;
     $('listo').hidden = false;
+    $('registro').classList.add('visible');
     actualizarBarra();
   }
-
-  let cierreFiesta = [];
-  function cerrarFiesta(){
-    const fiesta = $('fiesta');
-    if (fiesta.hidden) return;
-    cierreFiesta.forEach(clearTimeout);
-    fiesta.classList.add('sale');
-    setTimeout(() => {
-      fiesta.hidden = true; fiesta.classList.remove('sale'); cieloFiesta.apagar();
-      $('pase').scrollIntoView({behavior: calmado ? 'auto' : 'smooth', block:'start'});
-    }, calmado ? 0 : 500);
-  }
-  function celebrar(nombre){
-    if (calmado){ $('pase').scrollIntoView({block:'start'}); return; }
-    $('fiesta-nombre').textContent = `¡Gracias, ${nombre.split(' ')[0]}!`;
-    $('fiesta').hidden = false;
-    cieloFiesta.medir();
-    cieloFiesta.espectaculo(330);
-    navigator.vibrate?.(60);
-    cierreFiesta = [setTimeout(cerrarFiesta, 4500)];
-  }
-  $('fiesta').addEventListener('click', cerrarFiesta);
 
   form.addEventListener('submit', async e => {
     e.preventDefault();
@@ -548,8 +636,9 @@
     };
 
     enviar.disabled = true;
-    enviar.textContent = 'Confirmando…';
+    enviar.innerHTML = '<i class="gira" aria-hidden="true"></i>Confirmando…';
     try{
+      let codigo = 'MC-000';   // código de muestra del modo de prueba
       if (!DEMO){
         if (!GAS_URL) throw new Error('sin-conexion');
         const corte = new AbortController();
@@ -557,12 +646,14 @@
         // Sin encabezados extra, para que Google acepte el envío y podamos leer su respuesta.
         const res = await fetch(GAS_URL, {method:'POST', body:JSON.stringify(datos), signal:corte.signal});
         clearTimeout(espera);
-        if (!(await res.json()).ok) throw new Error('rechazado');
-        try{ localStorage.setItem(CLAVE, JSON.stringify({nombre:datos.nombre, apellido:datos.apellido})); }catch(_){}
+        const respuesta = await res.json();
+        if (!respuesta.ok) throw new Error('rechazado');
+        codigo = String(respuesta.codigo || '');
+        try{ localStorage.setItem(CLAVE, JSON.stringify({nombre:datos.nombre, apellido:datos.apellido, codigo})); }catch(_){}
       }
       document.activeElement?.blur();
-      fijarConfirmado(datos);
-      celebrar(datos.nombre);
+      fijarConfirmado({...datos, codigo});
+      abrirFiesta();
     }catch(err){
       console.error(err);
       aviso.textContent = err.message === 'sin-conexion'
@@ -576,67 +667,130 @@
   });
 
   $('otro').addEventListener('click', () => {
-    form.reset(); confirmado = false; persona = null;
+    form.reset(); confirmado = false; persona = imagenPase = null;
     escribirPase('');
-    $('vista-pase').hidden = $('ayuda-pase').hidden = true;
     $('sello').hidden = true; $('pase').classList.remove('ok');
     $('listo').hidden = true; $('abierto').hidden = false;
     form.nombre.focus();
   });
 
-  /* ───── Guardar el pase como imagen ───── */
+  /* ───── Imagen del pase ───── */
   const cargar = src => new Promise((ok, mal) => { const i = new Image(); i.onload = () => ok(i); i.onerror = mal; i.src = src; });
-  async function crearPase(nombre){
-    const [marca, eco] = await Promise.all([cargar('assets/logo-metroconcierto.svg'), cargar('assets/logo-ecoxata.png'),
+  async function crearPase({nombre, apellido, codigo}){
+    const completo = nombre + ' ' + apellido;
+    const [marca, eco] = await Promise.all([cargar('assets/logo-metroconcierto-blanco.svg'), cargar('assets/logo-ecoxata.png'),
       document.fonts.load('80px Bebas'), document.fonts.load('400 32px Jost'), document.fonts.load('600 32px Jost')]);
     const c = document.createElement('canvas'); c.width = 1080; c.height = 1350;
     const x = c.getContext('2d');
+    const caja = (px, py, w, h, r) => { x.beginPath(); x.roundRect ? x.roundRect(px,py,w,h,r) : x.rect(px,py,w,h); };
     const escribir = (t, px, py, fuente, color) => { x.font = fuente; x.fillStyle = color; x.fillText(t, px, py); };
-    x.fillStyle = '#fff'; x.fillRect(0,0,1080,1350);
+    x.fillStyle = '#000'; x.fillRect(0,0,1080,1350);
+    x.strokeStyle = '#d9ab19'; x.lineWidth = 4; caja(28,28,1024,1294,40); x.stroke();
     x.textAlign = 'center';
-    x.drawImage(marca, 340, 56, 400, 268);
-    escribir('Hoy queremos cuidar de ti', 540, 450, '104px Bebas', '#000');
-    escribir('Encuentro de agradecimiento de fin de año', 540, 512, '400 34px Jost', '#55585a');
+    x.drawImage(marca, 340, 72, 400, 268);
+    escribir('Hoy queremos cuidar de ti', 540, 452, '100px Bebas', '#fff');
+    escribir('Encuentro de agradecimiento de fin de año', 540, 508, '400 34px Jost', '#cfcfcf');
 
-    x.fillStyle = '#0e3330'; x.beginPath(); x.roundRect(64, 568, 952, 660, 40); x.fill();
-    x.drawImage(eco, 268, 624, 544, 114);
-    [['Domingo','27 DIC',230],['Inicio','8:00 a.m.',520],['Santa Verónica','Ecoxata',830]].forEach(([a,b,px]) => {
-      escribir(a, px, 828, '400 30px Jost', '#a9c4c0');
-      escribir(b, px, 906, '76px Bebas', '#fff');
+    x.fillStyle = '#0e3330'; caja(80,552,920,668,36); x.fill();
+    x.drawImage(eco, 268, 600, 544, 114);
+    [['Domingo','27 DIC',246],['Inicio','8:00 a.m.',540],['Santa Verónica','Ecoxata',834]].forEach(([a,b,px]) => {
+      escribir(a, px, 784, '400 30px Jost', '#a9c4c0');
+      escribir(b, px, 860, '72px Bebas', '#fff');
     });
     x.strokeStyle = 'rgba(255,255,255,.35)'; x.lineWidth = 3; x.setLineDash([16,14]);
-    x.beginPath(); x.moveTo(112,972); x.lineTo(968,972); x.stroke(); x.setLineDash([]);
-    x.fillStyle = '#fff'; [64,1016].forEach(px => { x.beginPath(); x.arc(px, 972, 28, 0, 7); x.fill(); });
-    escribir('Pase de invitado', 540, 1042, '400 30px Jost', '#a9c4c0');
-    let t = 120; do { x.font = `${t}px Bebas`; t -= 4; } while (x.measureText(nombre.toUpperCase()).width > 860 && t > 40);
-    escribir(nombre, 540, 1154, x.font, '#f0c94a');
-    escribir('Invitan Carlos y Jessica', 540, 1298, '600 34px Jost', '#000');
-    return new Promise(ok => c.toBlob(ok, 'image/png'));
+    x.beginPath(); x.moveTo(128,926); x.lineTo(952,926); x.stroke(); x.setLineDash([]);
+    x.fillStyle = '#000'; [80,1000].forEach(px => { x.beginPath(); x.arc(px, 926, 28, 0, 7); x.fill(); });
+    escribir('Pase de invitado', 540, 994, '400 30px Jost', '#a9c4c0');
+    let t = 120; do { x.font = `${t}px Bebas`; t -= 4; } while (x.measureText(completo.toUpperCase()).width > 840 && t > 40);
+    escribir(completo, 540, 1106, x.font, '#f0c94a');
+    if (codigo) escribir('N.º ' + codigo, 540, 1180, '400 30px Jost', '#a9c4c0');
+    escribir('Invitan Carlos y Jessica', 540, 1284, '600 34px Jost', '#fff');
+    const blob = await new Promise(ok => c.toBlob(ok, 'image/png'));
+    return {blob, url:c.toDataURL('image/png')};
   }
+
+  /* ───── Celebración con el pase ───── */
+  let calmaFiesta = null;
+  async function abrirFiesta(){
+    const fiesta = $('fiesta');
+    fiesta.classList.remove('sale'); fiesta.hidden = false; fiesta.scrollTop = 0;
+    document.body.style.overflow = 'hidden'; invitacion.inert = true;
+    $('fiesta-nombre').textContent = `¡Listo, ${persona.nombre.split(' ')[0]}!`;
+    $('fiesta-nombre').focus({preventScroll:true});
+    $('credencial').classList.remove('lista');
+    $('guardar').textContent = 'Guardar mi pase';
+    $('ayuda-pase').hidden = true;
+    if (!calmado){
+      cieloFiesta.medir();
+      [[.5,.2],[.18,.34],[.84,.3]].forEach(([x,y], i) => setTimeout(() => cieloFiesta.estallarYa(innerWidth*x, innerHeight*y), i*200));
+      cieloFiesta.espectaculo(420);
+      clearTimeout(calmaFiesta);
+      calmaFiesta = setTimeout(() => cieloFiesta.espectaculo(1800), 6000);
+      navigator.vibrate?.([60,60,120]);
+    }
+    $('guardar').disabled = true;
+    try{
+      imagenPase = imagenPase || await crearPase(persona);
+      $('vista-pase').src = imagenPase.url;
+      await $('vista-pase').decode().catch(() => {});
+      $('credencial').classList.add('lista');
+      $('guardar').disabled = false;
+    }catch(err){
+      console.error(err);
+      $('guardar').textContent = 'Toma una captura de tu invitación';
+    }
+  }
+
+  function cerrarFiesta(){
+    const fiesta = $('fiesta');
+    if (fiesta.hidden) return;
+    clearTimeout(calmaFiesta);
+    fiesta.classList.add('sale');
+    document.body.style.overflow = ''; invitacion.inert = false;
+    setTimeout(() => {
+      fiesta.hidden = true; cieloFiesta.apagar();
+      $('pase').scrollIntoView({behavior: calmado ? 'auto' : 'smooth', block:'start'});
+      $('ver-pase').focus({preventScroll:true});
+    }, calmado ? 0 : 400);
+  }
+  $('cerrar').addEventListener('click', cerrarFiesta);
+  addEventListener('keydown', e => { if (e.key === 'Escape') cerrarFiesta(); });
+  $('ver-pase').addEventListener('click', abrirFiesta);
 
   $('guardar').addEventListener('click', async e => {
     const boton = e.currentTarget;
+    const archivo = new File([imagenPase.blob], `pase-${persona.codigo || 'metroconcierto'}.png`, {type:'image/png'});
     boton.disabled = true;
     try{
-      const blob = await crearPase(persona.nombre + ' ' + persona.apellido);
-      const archivo = new File([blob], 'pase-metroconcierto.png', {type:'image/png'});
       if (navigator.canShare?.({files:[archivo]})){
         await navigator.share({files:[archivo]});
       } else {
         const a = document.createElement('a');
-        const imagen = await new Promise(ok => { const f = new FileReader(); f.onload = () => ok(f.result); f.readAsDataURL(blob); });
-        a.href = imagen; a.download = archivo.name;
+        a.href = imagenPase.url; a.download = archivo.name;
         document.body.append(a); a.click(); a.remove();
-        $('vista-pase').src = imagen;
-        $('vista-pase').hidden = $('ayuda-pase').hidden = false;
+        $('ayuda-pase').hidden = false;
       }
+      boton.textContent = 'Pase guardado';
+      [[.25,.4],[.75,.4],[.5,.18]].forEach(([x,y], i) => setTimeout(() => cieloFiesta.estallarYa(innerWidth*x, innerHeight*y), i*150));
     }catch(err){
       if (err.name !== 'AbortError'){
         console.error(err);
-        boton.textContent = 'Toma una captura de pantalla de tu pase';
+        $('ayuda-pase').hidden = false;
       }
     }finally{ boton.disabled = false; }
   });
+
+  // El pase se inclina al pasar el dedo.
+  const credencial = $('credencial'), tarjeta = $('tarjeta');
+  credencial.addEventListener('pointermove', e => {
+    if (calmado) return;
+    const r = credencial.getBoundingClientRect();
+    tarjeta.style.setProperty('--ry', ((e.clientX - r.left)/r.width - .5)*18 + 'deg');
+    tarjeta.style.setProperty('--rx', (.5 - (e.clientY - r.top)/r.height)*18 + 'deg');
+  });
+  ['pointerleave','pointerup','pointercancel'].forEach(n => credencial.addEventListener(n, () => {
+    tarjeta.style.setProperty('--rx','0deg'); tarjeta.style.setProperty('--ry','0deg');
+  }));
 
   if (Date.now() >= CIERRE){
     $('abierto').hidden = true;

@@ -1,5 +1,6 @@
 /**
- * Guarda los registros de la invitación en una hoja de cálculo de Google.
+ * Guarda los registros de la invitación en una hoja de cálculo de Google
+ * y le asigna a cada persona un código consecutivo (MC-001, MC-002, …).
  *
  * CÓMO ACTIVARLO (una sola vez):
  * 1. Crea una hoja de cálculo NUEVA en Google Sheets.
@@ -12,6 +13,7 @@
  * 6. Esa URL va en index.html, en la línea: const GAS_URL = "";
  */
 const NOMBRE_HOJA = 'Registros';
+const PREFIJO = 'MC-';
 
 function doPost(e) {
   const candado = LockService.getScriptLock();
@@ -26,17 +28,19 @@ function doPost(e) {
     const libro = SpreadsheetApp.getActiveSpreadsheet();
     const hoja = libro.getSheetByName(NOMBRE_HOJA) || libro.insertSheet(NOMBRE_HOJA);
     if (hoja.getLastRow() === 0) {
-      hoja.appendRow(['Fecha de registro', 'Nombre', 'Apellido', 'Celular']);
+      hoja.appendRow(['Código', 'Fecha de registro', 'Nombre', 'Apellido', 'Celular']);
       hoja.setFrozenRows(1);
     }
 
-    // Si la misma persona se registra dos veces, no se duplica la fila.
-    const filas = hoja.getDataRange().getValues();
+    // Si la misma persona se registra dos veces, recibe el mismo código y no se duplica la fila.
+    const filas = hoja.getDataRange().getValues().slice(1);
     const clave = (n, a, c) => [n, a, c].join('|').toLowerCase();
-    const repetido = filas.slice(1).some(f => clave(f[1], f[2], f[3]) === clave(nombre, apellido, celular));
-    if (!repetido) hoja.appendRow([new Date(), nombre, apellido, celular]);
+    const anterior = filas.find(f => clave(f[2], f[3], f[4]) === clave(nombre, apellido, celular));
+    if (anterior) return responder({ ok: true, codigo: anterior[0] });
 
-    return responder({ ok: true });
+    const codigo = siguienteCodigo(filas);
+    hoja.appendRow([codigo, new Date(), nombre, apellido, celular]);
+    return responder({ ok: true, codigo: codigo });
   } catch (error) {
     return responder({ ok: false });
   } finally {
@@ -44,10 +48,19 @@ function doPost(e) {
   }
 }
 
+// El consecutivo no se repite, aunque se borren filas de la hoja.
+function siguienteCodigo(filas) {
+  const memoria = PropertiesService.getScriptProperties();
+  const mayorEnHoja = filas.reduce((mayor, f) => Math.max(mayor, Number(String(f[0]).replace(/\D/g, '')) || 0), 0);
+  const numero = Math.max(Number(memoria.getProperty('consecutivo')) || 0, mayorEnHoja) + 1;
+  memoria.setProperty('consecutivo', String(numero));
+  return PREFIJO + String(numero).padStart(3, '0');
+}
+
 // Recorta el texto y evita que se interprete como fórmula.
 function limpiar(valor) {
   const texto = String(valor || '').trim().slice(0, 60);
-  return /^[=+\-@]/.test(texto) ? texto.slice(1).trim() : texto;
+  return texto.replace(/^[=+\-@\s]+/, '');
 }
 
 function responder(objeto) {
