@@ -636,6 +636,8 @@
       console.error(err);
       aviso.textContent = err.message === 'sin-conexion'
         ? 'El registro aún no está activo. Vuelve a intentarlo más tarde.'
+        : err.message === 'rechazado'
+        ? 'No pudimos guardar tu confirmación. Avísale a quien te envió la invitación.'
         : 'No se guardó tu confirmación. Revisa tu internet y vuelve a tocar el botón.';
       aviso.hidden = false;
     }finally{

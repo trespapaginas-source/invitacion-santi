@@ -2,16 +2,34 @@
  * Registro de la invitación de Metroconcierto.
  * Guarda cada persona en la pestaña "Metroconcierto" con un código consecutivo.
  *
- * Pega todo este código, guarda y ve a Implementar → Nueva implementación →
- * Aplicación web. Ejecutar como: Yo. Quién tiene acceso: Cualquier usuario.
+ * La primera vez: Implementar → Nueva implementación → Aplicación web
+ * (Ejecutar como: Yo. Quién tiene acceso: Cualquier usuario).
+ * Si cambias el código: Implementar → Gestionar implementaciones → lápiz →
+ * Versión: Nueva versión → Implementar. Así la dirección no cambia.
  */
 // Hoja donde se guardan los registros (es lo que va entre /d/ y /edit en su dirección).
 const ID_HOJA = '1nOdz1SuPKDVjYw3i9_PuVPNunhZZBAFisEzfaWHd0i4';
 const NOMBRE_HOJA = 'Metroconcierto';
 const PREFIJO = 'MC-';
 
+// Al abrir la dirección /exec en el navegador, comprueba la hoja y crea la pestaña.
 function doGet() {
-  return ContentService.createTextOutput('El registro de Metroconcierto está activo');
+  try {
+    const hoja = abrirHoja();
+    return ContentService.createTextOutput('Activo y conectado a la hoja: ' + hoja.getParent().getName());
+  } catch (error) {
+    return ContentService.createTextOutput('NO puede escribir en la hoja: ' + error.message);
+  }
+}
+
+function abrirHoja() {
+  const libro = SpreadsheetApp.openById(ID_HOJA);
+  const hoja = libro.getSheetByName(NOMBRE_HOJA) || libro.insertSheet(NOMBRE_HOJA);
+  if (hoja.getLastRow() === 0) {
+    hoja.appendRow(['Código', 'Fecha de registro', 'Nombre', 'Apellido', 'Celular']);
+    hoja.setFrozenRows(1);
+  }
+  return hoja;
 }
 
 function doPost(e) {
@@ -24,13 +42,7 @@ function doPost(e) {
     const celular = String(datos.celular || '').replace(/\D/g, '');
     if (!nombre || !apellido || !/^3\d{9}$/.test(celular)) return responder({ ok: false });
 
-    // Funciona si el código se abrió desde la hoja o desde script.google.com.
-    const libro = SpreadsheetApp.getActiveSpreadsheet() || SpreadsheetApp.openById(ID_HOJA);
-    const hoja = libro.getSheetByName(NOMBRE_HOJA) || libro.insertSheet(NOMBRE_HOJA);
-    if (hoja.getLastRow() === 0) {
-      hoja.appendRow(['Código', 'Fecha de registro', 'Nombre', 'Apellido', 'Celular']);
-      hoja.setFrozenRows(1);
-    }
+    const hoja = abrirHoja();
 
     // Si la misma persona se registra dos veces, recibe el mismo código y no se duplica la fila.
     const filas = hoja.getDataRange().getValues().slice(1);
@@ -42,7 +54,8 @@ function doPost(e) {
     hoja.appendRow([codigo, new Date(), nombre, apellido, celular]);
     return responder({ ok: true, codigo: codigo });
   } catch (error) {
-    return responder({ ok: false });
+    console.error(error);
+    return responder({ ok: false, error: error.message });
   } finally {
     candado.releaseLock();
   }
