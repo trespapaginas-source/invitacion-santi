@@ -75,11 +75,6 @@
     padding:max(24px,env(safe-area-inset-top)) var(--margen) max(20px,env(safe-area-inset-bottom));
     text-shadow:0 0 12px #000,0 0 4px #000;
   }
-  .mudo{position:absolute;z-index:2;top:max(12px,env(safe-area-inset-top));right:12px;width:44px;height:44px;display:grid;place-items:center;
-    border-radius:50%;border:1px solid rgba(255,255,255,.24);background:rgba(0,0,0,.45);color:var(--blanco);cursor:pointer;}
-  .mudo svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;}
-  .mudo .tacha,.mudo.off .ondas{display:none;}
-  .mudo.off .tacha{display:inline;}
   .intro-logo{width:184px;margin-top:8px;}
   .intro-centro{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;}
   .intro-centro h1{font-size:clamp(48px,15.5vw,64px);line-height:.92;max-width:6.4em;text-wrap:balance;}
@@ -186,7 +181,7 @@
   #fiesta .fuegos{position:fixed;}
   .fiesta-caja{position:relative;min-height:100%;max-width:430px;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;
     padding:max(16px,env(safe-area-inset-top)) var(--margen) max(12px,env(safe-area-inset-bottom));}
-  .fiesta-caja h2{padding:0 36px;font-size:48px;line-height:.95;outline:none;text-shadow:0 0 16px #000,0 0 6px #000;animation:golpe .7s cubic-bezier(.2,1.5,.4,1) .15s both;}
+  .fiesta-caja h2{font-size:48px;line-height:.95;outline:none;text-shadow:0 0 16px #000,0 0 6px #000;animation:golpe .7s cubic-bezier(.2,1.5,.4,1) .15s both;}
   .fiesta-caja h2 + p{margin-top:8px;color:var(--oro-claro);font-weight:500;font-size:14px;line-height:20px;text-shadow:0 0 8px #000;}
   @keyframes golpe{from{opacity:0;transform:scale(2.2)}to{opacity:1;transform:none}}
   .credencial{width:min(100%,43vh);aspect-ratio:4/5;margin:16px 0;perspective:900px;}
@@ -221,7 +216,6 @@
 <!-- 1. Bienvenida -->
 <section id="intro" aria-label="Bienvenida">
   <canvas class="fuegos" id="cielo" aria-hidden="true"></canvas>
-  <button type="button" class="mudo" aria-label="Silenciar sonido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path class="ondas" d="M15.5 9a4 4 0 0 1 0 6M18.5 6a8 8 0 0 1 0 12"/><path class="tacha" d="m16 9 5 6m0-6-5 6"/></svg></button>
   <div class="intro-caja">
     <img class="intro-logo sube" style="--d:.1s" src="assets/logo-metroconcierto-blanco.svg" alt="Metroconcierto Entertainment" width="730" height="489">
     <div class="intro-centro">
@@ -231,7 +225,7 @@
       <p class="intro-firma sube" style="--d:2.1s">De parte de Carlos y Jessica</p>
     </div>
     <button type="button" class="btn sube" style="--d:2.5s" id="abrir">Abrir mi invitación</button>
-    <span class="intro-pista sube" style="--d:2.9s">Sube el volumen y toca el cielo para lanzar fuegos</span>
+    <span class="intro-pista sube" style="--d:2.9s">Toca el cielo para lanzar fuegos artificiales</span>
   </div>
 </section>
 <canvas class="fuegos" id="cielo-top" aria-hidden="true"></canvas>
@@ -322,7 +316,6 @@
 <!-- 3. Celebración y pase -->
 <div id="fiesta" role="dialog" aria-modal="true" aria-labelledby="fiesta-nombre" hidden>
   <canvas class="fuegos" id="cielo-fiesta" aria-hidden="true"></canvas>
-  <button type="button" class="mudo" aria-label="Silenciar sonido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path class="ondas" d="M15.5 9a4 4 0 0 1 0 6M18.5 6a8 8 0 0 1 0 12"/><path class="tacha" d="m16 9 5 6m0-6-5 6"/></svg></button>
   <div class="fiesta-caja">
     <h2 id="fiesta-nombre" tabindex="-1"></h2>
     <p>Tu lugar está reservado. Este es tu pase.</p>
@@ -356,79 +349,9 @@
   // Menos partículas en celulares modestos.
   const POTENCIA = (navigator.hardwareConcurrency || 8) <= 4 ? .7 : 1;
 
-  /* ───── Sonido ───── */
-  const sonido = (() => {
-    const Ctx = window.AudioContext || window.webkitAudioContext;
-    const Offline = window.OfflineAudioContext || window.webkitOfflineAudioContext;
-    const botones = document.querySelectorAll('.mudo');
-    const PREF = 'sonido-metroconcierto';
-    const listos = {}, vivos = new Set();
-    let ctx = null, salida = null, ultimo = 0, activo = true;
-    try{ activo = localStorage.getItem(PREF) !== 'no'; }catch(_){}
-
-    if (calmado || !Ctx || !Offline){
-      botones.forEach(b => b.hidden = true);
-      return {tocar(){}, estallido(){}, callar(){}};
-    }
-    // Se descargan y preparan al abrir la página, para sonar desde el primer toque.
-    const lector = new Offline(2, 1, 44100);
-    ['lanzamiento','gran-estallido','estallido','estallido-lejano'].forEach(nombre =>
-      fetch(`assets/sonidos/${nombre}.mp3`).then(r => r.ok ? r.arrayBuffer() : Promise.reject(r.status))
-        .then(datos => lector.decodeAudioData(datos, audio => listos[nombre] = audio, () => {}))
-        .catch(() => {}));
-
-    // Los navegadores solo permiten sonar después de que la persona toca.
-    function despertar(){
-      if (!ctx){
-        ctx = new Ctx();
-        const tope = ctx.createDynamicsCompressor();
-        tope.threshold.value = -12; tope.ratio.value = 6; tope.attack.value = .003; tope.release.value = .25;
-        salida = ctx.createGain(); salida.gain.value = activo ? .9 : 0;
-        salida.connect(tope).connect(ctx.destination);
-      }
-      if (ctx.state !== 'running') ctx.resume();
-    }
-    ['click','touchend','keydown'].forEach(n => document.addEventListener(n, despertar, true));
-    document.addEventListener('visibilitychange', () => { if (ctx) document.hidden ? ctx.suspend() : ctx.resume(); });
-
-    function tocar(nombre, {pan = 0, volumen = 1, tono = 1} = {}){
-      if (!activo || !ctx || !listos[nombre] || document.hidden || vivos.size >= 7) return;
-      const fuente = ctx.createBufferSource(), nivel = ctx.createGain();
-      fuente.buffer = listos[nombre]; fuente.playbackRate.value = tono; nivel.gain.value = volumen;
-      let fin = fuente.connect(nivel);
-      if (ctx.createStereoPanner){ const lado = ctx.createStereoPanner(); lado.pan.value = pan; fin = fin.connect(lado); }
-      fin.connect(salida);
-      const voz = {fuente, nivel};
-      vivos.add(voz); fuente.onended = () => vivos.delete(voz);
-      fuente.start();
-    }
-    // Explosiones pequeñas: suenan del lado de la pantalla donde estallan.
-    function estallido(x){
-      const ahora = performance.now();
-      if (ahora - ultimo < 140) return;
-      ultimo = ahora;
-      tocar(Math.random() < .65 ? 'estallido' : 'estallido-lejano',
-        {pan:Math.max(-1, Math.min(1, (x*2 - 1)*.85)), volumen:azar(.4,.7), tono:azar(.9,1.12)});
-    }
-    function callar(){
-      vivos.forEach(({fuente, nivel}) => { nivel.gain.setTargetAtTime(0, ctx.currentTime, .1); fuente.stop(ctx.currentTime + .5); });
-    }
-    function pintarBotones(){
-      botones.forEach(b => { b.classList.toggle('off', !activo); b.setAttribute('aria-label', activo ? 'Silenciar sonido' : 'Activar sonido'); });
-    }
-    botones.forEach(b => b.addEventListener('click', () => {
-      activo = !activo;
-      if (salida) salida.gain.value = activo ? .9 : 0;
-      try{ localStorage.setItem(PREF, activo ? 'si' : 'no'); }catch(_){}
-      pintarBotones();
-    }));
-    pintarBotones();
-    return {tocar, estallido, callar};
-  })();
-
   function crearFuegos(lienzo, estela = .76){
     const ctx = lienzo.getContext('2d');
-    let W = 0, H = 0, cohetes = [], chispas = [], destellos = [], cuadro = null, previo = 0, reloj = null, conSonido = true;
+    let W = 0, H = 0, cohetes = [], chispas = [], destellos = [], cuadro = null, previo = 0, reloj = null;
 
     function medir(){
       const d = Math.min(devicePixelRatio || 1, 2);
@@ -454,7 +377,6 @@
       if (dado < .2) capa(x, y, {n:90, v:[3.2,4.4], tono:ORO, tipo:'sauce', max:[100,150], roce:.965, g:.045});
       else capa(x, y, {n:120, v:[5.4,6.6], tono, tono2: dado < .6 ? uno(COLORES) : null, tipo: dado > .75 ? 'brillo' : 'peonia', max:[55,88]});
       destellos.push({x, y, tono, a:1, r:120*escala()});
-      if (conSonido) sonido.estallido(x / W);
     }
 
     // El gran estallido de apertura: varias esferas de colores a la vez.
@@ -468,7 +390,6 @@
       destellos.push({x, y, tono:t[0], a:.8, r:Math.max(W,H)*.6});
       destellos.push({x, y, tono:BLANCO, a:1.3, r:120*escala()});
       encender();
-      sonido.tocar('gran-estallido');
     }
 
     function lanzar(x = azar(W*.12, W*.88), y = azar(H*.1, H*.42)){
@@ -484,7 +405,6 @@
     function cohete(x0, y0, x1, y1, ms, alExplotar){
       if (!W) medir();
       cohetes.push({guiado:true, x:x0, y:y0, x0, y0, x1, y1, inicio:performance.now(), ms, alExplotar});
-      sonido.tocar('lanzamiento');
       encender();
     }
 
@@ -559,7 +479,7 @@
     function apagar(){ parar(); cancelAnimationFrame(cuadro); cuadro = null; cohetes = []; chispas = []; destellos = []; ctx.clearRect(0,0,W,H); }
 
     addEventListener('resize', () => { if (lienzo.clientWidth) medir(); });
-    return {medir, lanzar, estallarYa, cohete, espectaculo, parar, apagar, sonar:v => conSonido = v};
+    return {medir, lanzar, estallarYa, cohete, espectaculo, parar, apagar};
   }
 
   const cielo = crearFuegos($('cielo'));
@@ -572,10 +492,9 @@
   const intro = $('intro'), invitacion = $('invitacion');
   let abierta = false;
 
-  intro.addEventListener('pointerdown', () => intro.classList.add('ya'));
-  intro.addEventListener('click', e => {
-    if (e.target.closest('button')) return;
-    sonido.tocar('lanzamiento', {volumen:.6});
+  intro.addEventListener('pointerdown', e => {
+    if (e.target.closest('#abrir')) return;
+    intro.classList.add('ya');
     cielo.lanzar(e.clientX, Math.min(e.clientY, innerHeight*.7));
   });
 
@@ -605,7 +524,6 @@
     const r = e.currentTarget.getBoundingClientRect();
     intro.classList.add('abriendo');
     cielo.parar();
-    cielo.sonar(false);   // que nada del fondo se adelante al gran estallido
     cieloTop.medir();
     cieloTop.cohete(r.left + r.width/2, r.top, innerWidth/2, innerHeight*.36, 750, () => {
       mostrarInvitacion();
@@ -782,12 +700,10 @@
     $('ayuda-pase').hidden = true;
     if (!calmado){
       cieloFiesta.medir();
-      cieloFiesta.sonar(true);
-      sonido.tocar('gran-estallido', {volumen:.8});
       [[.5,.2],[.18,.34],[.84,.3]].forEach(([x,y], i) => setTimeout(() => cieloFiesta.estallarYa(innerWidth*x, innerHeight*y), i*200));
       cieloFiesta.espectaculo(420);
       clearTimeout(calmaFiesta);
-      calmaFiesta = setTimeout(() => { cieloFiesta.sonar(false); cieloFiesta.espectaculo(1800); }, 6000);
+      calmaFiesta = setTimeout(() => cieloFiesta.espectaculo(1800), 6000);
       navigator.vibrate?.([60,60,120]);
     }
     $('guardar').disabled = true;
@@ -807,8 +723,6 @@
     const fiesta = $('fiesta');
     if (fiesta.hidden) return;
     clearTimeout(calmaFiesta);
-    cieloFiesta.sonar(false);
-    sonido.callar();
     fiesta.classList.add('sale');
     document.body.style.overflow = ''; invitacion.inert = false;
     setTimeout(() => {
@@ -835,8 +749,6 @@
         $('ayuda-pase').hidden = false;
       }
       boton.textContent = 'Pase guardado';
-      cieloFiesta.sonar(true);
-      setTimeout(() => cieloFiesta.sonar(false), 1200);
       [[.25,.4],[.75,.4],[.5,.18]].forEach(([x,y], i) => setTimeout(() => cieloFiesta.estallarYa(innerWidth*x, innerHeight*y), i*150));
     }catch(err){
       if (err.name !== 'AbortError'){

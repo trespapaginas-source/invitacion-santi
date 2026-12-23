@@ -1,21 +1,12 @@
 /**
- * Guarda los registros de la invitación en una hoja de cálculo de Google
- * y le asigna a cada persona un código consecutivo (MC-001, MC-002, …).
+ * Registro de la invitación de Metroconcierto.
+ * Guarda cada persona en la pestaña "Metroconcierto" con un código consecutivo.
  *
- * CÓMO ACTIVARLO (una sola vez, con la cuenta de Google que lo va a manejar):
- * 1. Crea una hoja de cálculo nueva.
- * 2. Menú Extensiones → Apps Script.
- * 3. Borra lo que aparezca, pega TODO este archivo y guarda.
- * 4. Botón Implementar → Nueva implementación → engranaje → Aplicación web.
- *    Ejecutar como: Yo.  Quién tiene acceso: Cualquier usuario.
- * 5. Autoriza. Si Google avisa que no ha verificado la app, entra en
- *    "Configuración avanzada" y continúa: es tu propio código.
- * 6. Copia la URL que termina en /exec y pégala en GAS_URL (index.html).
- *    Si la abres en el navegador debe decir
- *    "El registro de Metroconcierto está activo".
- *
- * Los registros quedan en una pestaña llamada "Metroconcierto".
+ * Pega todo este código, guarda y ve a Implementar → Nueva implementación →
+ * Aplicación web. Ejecutar como: Yo. Quién tiene acceso: Cualquier usuario.
  */
+// Hoja donde se guardan los registros (es lo que va entre /d/ y /edit en su dirección).
+const ID_HOJA = '1nOdz1SuPKDVjYw3i9_PuVPNunhZZBAFisEzfaWHd0i4';
 const NOMBRE_HOJA = 'Metroconcierto';
 const PREFIJO = 'MC-';
 
@@ -33,7 +24,8 @@ function doPost(e) {
     const celular = String(datos.celular || '').replace(/\D/g, '');
     if (!nombre || !apellido || !/^3\d{9}$/.test(celular)) return responder({ ok: false });
 
-    const libro = SpreadsheetApp.getActiveSpreadsheet();
+    // Funciona si el código se abrió desde la hoja o desde script.google.com.
+    const libro = SpreadsheetApp.getActiveSpreadsheet() || SpreadsheetApp.openById(ID_HOJA);
     const hoja = libro.getSheetByName(NOMBRE_HOJA) || libro.insertSheet(NOMBRE_HOJA);
     if (hoja.getLastRow() === 0) {
       hoja.appendRow(['Código', 'Fecha de registro', 'Nombre', 'Apellido', 'Celular']);
