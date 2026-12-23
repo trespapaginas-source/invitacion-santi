@@ -2,18 +2,25 @@
  * Guarda los registros de la invitación en una hoja de cálculo de Google
  * y le asigna a cada persona un código consecutivo (MC-001, MC-002, …).
  *
- * CÓMO ACTIVARLO (una sola vez):
- * 1. Crea una hoja de cálculo NUEVA en Google Sheets.
+ * CÓMO ACTIVARLO EN LA HOJA QUE YA TENÍA EL PROYECTO (una sola vez):
+ * 1. Abre esa hoja de cálculo.
  * 2. Menú Extensiones → Apps Script.
- * 3. Borra lo que aparezca, pega TODO este archivo y guarda.
- * 4. Botón Implementar → Nueva implementación → tipo "Aplicación web".
- *      Ejecutar como: Yo
- *      Quién tiene acceso: Cualquier usuario
- * 5. Autoriza los permisos y copia la URL que termina en /exec.
- * 6. Esa URL va en index.html, en la línea: const GAS_URL = "";
+ * 3. Borra el código que aparezca, pega TODO este archivo y guarda.
+ * 4. Botón Implementar → Gestionar implementaciones → ícono del lápiz.
+ * 5. En "Versión" elige "Nueva versión" y toca Implementar.
+ *    (Así la URL no cambia y la invitación queda conectada.)
+ * 6. Para comprobarlo, abre la URL /exec en el navegador: debe decir
+ *    "El registro de Metroconcierto está activo".
+ *
+ * Los registros quedan en una pestaña nueva llamada "Metroconcierto".
+ * Lo que ya había en la hoja no se toca.
  */
-const NOMBRE_HOJA = 'Registros';
+const NOMBRE_HOJA = 'Metroconcierto';
 const PREFIJO = 'MC-';
+
+function doGet() {
+  return ContentService.createTextOutput('El registro de Metroconcierto está activo');
+}
 
 function doPost(e) {
   const candado = LockService.getScriptLock();

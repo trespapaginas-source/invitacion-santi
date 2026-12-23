@@ -174,13 +174,6 @@
   .listo h2 + p{margin-top:-8px;}
   .enlace{background:none;border:0;min-height:44px;font:500 14px var(--texto);color:var(--gris);text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
 
-  .barra{
-    position:fixed;left:0;right:0;bottom:0;z-index:10;padding:12px var(--margen) max(12px,env(safe-area-inset-bottom));
-    background:rgba(255,255,255,.96);border-top:1px solid var(--linea);transition:transform .25s;
-  }
-  .barra .btn{max-width:390px;margin:0 auto;}
-  .barra.oculta{transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility 0s .25s;}
-
   /* ───── Celebración ───── */
   #fiesta{z-index:40;overflow-y:auto;text-align:center;animation:aparece .35s both;}
   #fiesta.sale{opacity:0;transition:opacity .4s;pointer-events:none;}
@@ -320,8 +313,6 @@
   </div>
 </main>
 
-<div class="barra oculta" id="barra"><button type="button" class="btn" id="ir">Confirmar asistencia</button></div>
-
 <!-- 3. Celebración y pase -->
 <div id="fiesta" role="dialog" aria-modal="true" aria-labelledby="fiesta-nombre" hidden>
   <canvas class="fuegos" id="cielo-fiesta" aria-hidden="true"></canvas>
@@ -338,10 +329,10 @@
 <script>
   /* ══════════════════════════════════════════════════════════════
      CONEXIÓN CON LA HOJA DE CÁLCULO
-     Pega aquí la URL de tu aplicación web de Google Apps Script
-     (ver instrucciones en registro-google-sheets.gs).
+     Es la misma aplicación web que ya usaba el proyecto. El código
+     que debe tener está en registro-google-sheets.gs.
      ══════════════════════════════════════════════════════════════ */
-  const GAS_URL = "";
+  const GAS_URL = "https://script.google.com/macros/s/AKfycbxctuIJnzIzSD5cleWkpHclfBK4PWfH2bRrFGQ4puf0ZC-ljw3FId1Ik-1ZxQRsaZVU/exec";
 
   const CIERRE = new Date('2026-12-28T00:00:00-05:00');
   // Agregando ?demo al final del link se puede probar sin guardar nada.
@@ -499,7 +490,7 @@
 
   /* ───── Apertura ───── */
   const intro = $('intro'), invitacion = $('invitacion');
-  let barraLista = false, registroVisible = false, confirmado = false, abierta = false;
+  let abierta = false;
 
   intro.addEventListener('pointerdown', e => {
     if (e.target.closest('#abrir')) return;
@@ -519,11 +510,9 @@
     $('titulo').focus({preventScroll:true});
     vigilar();
 
-    const terminar = () => { barraLista = true; actualizarBarra(); };
-    const reloj = setTimeout(terminar, 6000);
     // Si la persona toca o se desplaza, todo aparece de una vez.
     const saltar = () => {
-      clearTimeout(reloj); invitacion.classList.add('ya'); terminar();
+      invitacion.classList.add('ya');
       ['pointerdown','wheel','touchmove','keydown'].forEach(n => removeEventListener(n, saltar));
     };
     setTimeout(() => ['pointerdown','wheel','touchmove','keydown'].forEach(n => addEventListener(n, saltar, {passive:true})), 700);
@@ -556,22 +545,12 @@
     setTimeout(contar, 60000);
   })();
 
-  /* ───── Barra fija y aparición al desplazarse ───── */
-  function actualizarBarra(){
-    $('barra').classList.toggle('oculta', !barraLista || registroVisible || confirmado || Date.now() >= CIERRE);
-  }
+  /* ───── El registro aparece al llegar a él ───── */
   function vigilar(){
     new IntersectionObserver(([en]) => {
-      registroVisible = en.isIntersecting || en.boundingClientRect.top < 0;
-      if (registroVisible) $('registro').classList.add('visible');
-      actualizarBarra();
-    }, {rootMargin:'0px 0px -100px 0px'}).observe($('registro'));
+      if (en.isIntersecting || en.boundingClientRect.top < 0) $('registro').classList.add('visible');
+    }, {rootMargin:'0px 0px -40px 0px'}).observe($('registro'));
   }
-  $('ir').addEventListener('click', () => {
-    $('registro').classList.add('visible');
-    $('registro').scrollIntoView({behavior: calmado ? 'auto' : 'smooth', block:'start'});
-    $('nombre').focus({preventScroll:true});
-  });
 
   /* ───── Registro ───── */
   const form = $('form'), enviar = $('enviar'), aviso = $('aviso');
@@ -606,14 +585,13 @@
   }));
 
   function fijarConfirmado(p){
-    persona = p; confirmado = true; imagenPase = null;
+    persona = p; imagenPase = null;
     escribirPase(p.nombre + ' ' + p.apellido, p.codigo);
     $('sello').hidden = false;
     $('pase').classList.add('ok');
     $('abierto').hidden = true;
     $('listo').hidden = false;
     $('registro').classList.add('visible');
-    actualizarBarra();
   }
 
   form.addEventListener('submit', async e => {
@@ -647,8 +625,8 @@
         const res = await fetch(GAS_URL, {method:'POST', body:JSON.stringify(datos), signal:corte.signal});
         clearTimeout(espera);
         const respuesta = await res.json();
-        if (!respuesta.ok) throw new Error('rechazado');
-        codigo = String(respuesta.codigo || '');
+        if (!respuesta.ok || !respuesta.codigo) throw new Error('rechazado');
+        codigo = String(respuesta.codigo);
         try{ localStorage.setItem(CLAVE, JSON.stringify({nombre:datos.nombre, apellido:datos.apellido, codigo})); }catch(_){}
       }
       document.activeElement?.blur();
@@ -667,7 +645,7 @@
   });
 
   $('otro').addEventListener('click', () => {
-    form.reset(); confirmado = false; persona = imagenPase = null;
+    form.reset(); persona = imagenPase = null;
     escribirPase('');
     $('sello').hidden = true; $('pase').classList.remove('ok');
     $('listo').hidden = true; $('abierto').hidden = false;
